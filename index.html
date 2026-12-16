@@ -3,282 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SzandoR — Community Manager Web3, Airdrop Hunter &amp; Kreator Animasi</title>
-<meta name="description" content="Portofolio Ganda Permana Wadi (SzandoR): Community Manager & spesialis pertumbuhan media sosial Web3, airdrop & testnet hunter, kreator SzandoR Animasi 46+ episode. Gas terus, main aman.">
+<title>SzandoR — Community Manager Web3</title>
+<meta name="description" content="SzandoR (Ganda Permana Wadi): Community Manager Web3, kreator SzandoR Animasi, pemburu airdrop & testnet early.">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{--bg:#0b0e17;--card:#141a2e;--line:#232c4a;--txt:#eef1ff;--mut:#9aa6cc;--acc:#ff7ac6;--acc2:#7ac6ff}
-  body{background:radial-gradient(900px 500px at 80% -10%,#2a1b4d 0%,transparent 60%),radial-gradient(800px 500px at -10% 30%,#0d2b4d 0%,transparent 55%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100vh}
-  .wrap{max-width:880px;margin:0 auto;padding:56px 20px 40px}
-  .badge{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut);background:rgba(20,26,46,.7)}
-  .badge b{color:var(--acc)}
-  h1{font-size:clamp(44px,9vw,76px);line-height:1.05;margin:22px 0 6px;letter-spacing:-1px}
+  body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+  .wrap{max-width:820px;margin:0 auto;padding:48px 20px 36px}
+  .site{font-weight:800;letter-spacing:1px;color:var(--acc)}
+  h1{font-size:clamp(42px,8vw,68px);line-height:1.05;margin:14px 0 4px}
   h1 .grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .tag{font-size:clamp(17px,3.5vw,21px);color:var(--mut);max-width:620px}
-  .tag b{color:var(--txt)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:38px 0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-  .card .ico{font-size:30px}
-  .card h2{font-size:19px;margin:10px 0 6px}
-  .card p{color:var(--mut);font-size:15px}
-  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:8px 0 34px}
-  .links a{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;color:var(--txt);text-decoration:none;font-weight:600;transition:border-color .15s,transform .15s}
-  .links a:hover{border-color:var(--acc);transform:translateY(-2px)}
-  .links a small{display:block;color:var(--mut);font-weight:400;font-size:13px}
-  .links .pi{font-size:22px}
-  footer{border-top:1px solid var(--line);padding-top:20px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
-  footer b{color:var(--txt)}
-  nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  nav a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:7px 16px;background:rgba(20,26,46,.7)}
-  nav a:hover{color:var(--txt);border-color:var(--acc)}
-  section{margin:52px 0 0;scroll-margin-top:24px}
-  .kicker{color:var(--acc);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-  section>h2{font-size:clamp(26px,5vw,34px);margin:6px 0 8px;letter-spacing:-.5px}
-  section>.lead{color:var(--mut);max-width:640px;margin-bottom:22px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:30px 0 4px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
-  .stat b{display:block;font-size:30px;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-size:clamp(17px,3vw,20px);font-weight:700}
+  .about{color:var(--mut);max-width:640px;margin-top:12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center}
+  .stat b{display:block;font-size:clamp(24px,5vw,32px);color:var(--acc)}
   .stat span{color:var(--mut);font-size:13px}
-  .proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-  .proj .card{display:flex;flex-direction:column}
-  .proj .tagline{color:var(--acc2);font-size:13px;font-weight:700;margin-top:2px}
-  .proj ul{list-style:none;margin-top:12px;color:var(--mut);font-size:14px}
-  .proj ul li{padding-left:20px;position:relative;margin:5px 0}
-  .proj ul li::before{content:"▸";position:absolute;left:2px;color:var(--acc)}
-  .chips{display:flex;flex-wrap:wrap;gap:10px}
-  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600}
-  .chip span{color:var(--mut);font-weight:400}
-  .note{border-left:3px solid var(--acc);background:rgba(20,26,46,.6);border-radius:0 14px 14px 0;padding:16px 20px;color:var(--mut);font-size:15px;margin-top:22px}
-  .note b{color:var(--txt)}
-  .timeline{display:grid;gap:16px}
-  .job{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-  .job .when{color:var(--acc);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-  .job h3{font-size:19px;margin:4px 0 2px}
-  .job .where{color:var(--acc2);font-size:14px;font-weight:600}
-  .job ul{list-style:none;margin-top:12px;color:var(--mut);font-size:15px}
-  .job ul li{padding-left:20px;position:relative;margin:5px 0}
-  .job ul li::before{content:"▸";position:absolute;left:2px;color:var(--acc)}
+  section{margin-top:38px}
+  h2{font-size:22px;margin-bottom:14px}
+  .row{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  .row b{font-size:16px}
+  .row span{color:var(--mut);font-size:14px}
+  .row .when{color:var(--acc2);font-weight:700;white-space:nowrap}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:14px;font-weight:600}
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .links a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--txt);text-decoration:none;font-weight:700;text-align:center}
+  .links a:hover{border-color:var(--acc)}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+  @media(max-width:520px){.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:14px 6px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="badge">⚡ <b>szandor.loc.cc</b> · rumah resmi SzandoR</span>
-  <h1>Halo, gue <span class="grad">SzandoR</span> 👋</h1>
-  <p class="tag"><b>Community Manager Web3</b> dan spesialis pertumbuhan media sosial, sekaligus <b>pemburu airdrop &amp; testnet early</b> dan kreator <b>SzandoR Animasi</b>. Prinsipnya simpel: bangun komunitas yang aktif, masuk paling awal, garap yang gratis dan aman, gas terus.</p>
-
-  <nav>
-    <a href="#tentang">Tentang</a>
-    <a href="#pengalaman">Pengalaman</a>
-    <a href="#karya">Karya &amp; Kanal</a>
-    <a href="#garapan">Garapan Testnet</a>
-    <a href="#skill">Skill</a>
-    <a href="#kontak">Kontak</a>
-  </nav>
+  <p class="site">szandor.loc.cc</p>
+  <h1><span class="grad">SzandoR</span></h1>
+  <p class="role">Community Manager Web3</p>
+  <p class="about">Ganda Permana Wadi dari Sumedang. Spesialisasi membangun komunitas dan pertumbuhan media sosial proyek Web3, sekaligus kreator animasi dan pemburu airdrop/testnet early. Main aman, gas terus.</p>
 
   <div class="stats">
+    <div class="stat"><b>+50%</b><span>engagement X &amp; Telegram</span></div>
+    <div class="stat"><b>+35%</b><span>pertumbuhan follower</span></div>
     <div class="stat"><b>46+</b><span>episode animasi tayang</span></div>
-    <div class="stat"><b>4x</b><span>upload animasi per hari</span></div>
-    <div class="stat"><b>3x</b><span>berita &amp; post garapan per hari</span></div>
-    <div class="stat"><b>+50%</b><span>engagement X &amp; Telegram dari strategi konten</span></div>
-    <div class="stat"><b>+35%</b><span>pertumbuhan follower &amp; partisipasi komunitas</span></div>
   </div>
 
-  <div class="grid">
-    <div class="card">
-      <div class="ico">👥</div>
-      <h2>Community Manager Web3</h2>
-      <p>Membangun dan mengelola komunitas online proyek Web3: campaign pertumbuhan, AMA, moderasi, dan kolaborasi KOL biar brand makin dikenal dan komunitas makin aktif.</p>
-    </div>
-    <div class="card">
-      <div class="ico">🎬</div>
-      <h2>SzandoR Animasi</h2>
-      <p>Animasi chibi 3D bergerak 4x sehari: fakta random, sains, sejarah, hewan, sampai luar angkasa. Konsep beda tiap hari.</p>
-    </div>
-    <div class="card">
-      <div class="ico">📰</div>
-      <h2>Berita Crypto &amp; IHSG</h2>
-      <p>Update crypto, IHSG, dan ekonomi dunia tiap hari di Facebook Page SzandoR. Singkat, bersumber, tanpa janji profit.</p>
-    </div>
-  </div>
-
-  <section id="tentang">
-    <p class="kicker">Tentang</p>
-    <h2>SzandoR, alias Ganda Permana Wadi</h2>
-    <p class="lead">Profesional Web3 dari Sumedang, Jawa Barat, yang spesialisasinya <b>Community Management</b> dan <b>Social Media Growth &amp; Engagement</b>. Berpengalaman membangun dan mengelola komunitas online, menjalankan campaign pertumbuhan, dan menjaga engagement tetap hidup di berbagai platform digital. Di luar itu, aktif sebagai airdrop/testnet hunter dan kreator kanal animasi yang tayang tiap hari — semua dengan prinsip main aman: testnet dan gratisan dulu, tanpa modal nekat, tanpa janji profit.</p>
-    <div class="chips">
-      <span class="chip">🎓 SMKN 8 Garut <span>· Teknik Komputer &amp; Jaringan, 2021–2024</span></span>
-      <span class="chip">🌍 Bahasa <span>· Indonesia, Inggris (fluent), Rusia</span></span>
-      <span class="chip">📍 Sumedang, Jawa Barat <span>· kerja remote</span></span>
-    </div>
+  <section>
+    <h2>Pengalaman</h2>
+    <div class="row"><b>Community Manager — Freelance/Remote</b><span class="when">2023–sekarang</span><span>Campaign pertumbuhan, AMA, moderasi, kolaborasi KOL.</span></div>
+    <div class="row"><b>Social Media &amp; Community Specialist — Web3 Startup</b><span class="when">2022–2024</span><span>Strategi konten, event &amp; kontes, analisis metrik.</span></div>
+    <div class="row"><b>Marketing Manager &amp; Specialist — Web3</b><span>Marketing dan pertumbuhan komunitas.</span></div>
   </section>
 
-  <section id="pengalaman">
-    <p class="kicker">Pengalaman Kerja</p>
-    <h2>Rekam Jejak di Web3</h2>
-    <p class="lead">Pengalaman mengelola komunitas dan media sosial proyek Web3, sesuai CV.</p>
-    <div class="timeline">
-      <div class="job">
-        <p class="when">2023 – Sekarang</p>
-        <h3>Community Manager</h3>
-        <p class="where">Freelance / Remote</p>
-        <ul>
-          <li>Membangun dan mengelola komunitas online di berbagai proyek Web3, menaikkan member aktif dan engagement rate</li>
-          <li>Merancang dan menjalankan campaign media sosial yang menaikkan pertumbuhan follower dan partisipasi komunitas sebesar 35%</li>
-          <li>Memoderasi diskusi, mengorganisasi sesi AMA, dan menjaga budaya komunitas yang positif dan inklusif</li>
-          <li>Kolaborasi dengan KOL dan community leader untuk memperluas visibilitas dan jangkauan brand</li>
-        </ul>
-      </div>
-      <div class="job">
-        <p class="when">2022 – 2024</p>
-        <h3>Social Media &amp; Community Specialist</h3>
-        <p class="where">Web3 Startup</p>
-        <ul>
-          <li>Mengembangkan dan menjalankan strategi konten yang menaikkan engagement Twitter/X dan Telegram sebesar 50%</li>
-          <li>Mengkoordinasikan event, kontes, dan campaign komunitas untuk memperkuat retensi member</li>
-          <li>Menganalisis feedback komunitas dan metrik sosial untuk mengoptimalkan strategi engagement</li>
-          <li>Mendukung kolaborasi lintas tim agar pertumbuhan komunitas selaras dengan tujuan marketing</li>
-        </ul>
-      </div>
-      <div class="job">
-        <p class="when">Pengalaman lain</p>
-        <h3>Marketing Manager &amp; Specialist</h3>
-        <p class="where">Web3</p>
-        <ul>
-          <li>Pengelolaan marketing dan pertumbuhan komunitas di ekosistem Web3</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="karya">
-    <p class="kicker">Portofolio</p>
+  <section>
     <h2>Karya &amp; Kanal</h2>
-    <p class="lead">Kanal yang jalan tiap hari dengan jadwal tetap, plus proyek bot dari CV.</p>
-    <div class="proj">
-      <div class="card">
-        <div class="ico">🎬</div>
-        <h2>SzandoR Animasi</h2>
-        <p class="tagline">Animasi pendek AI · chibi 3D bergerak</p>
-        <ul>
-          <li>46+ episode tayang, konsep beda tiap hari</li>
-          <li>Upload 4x sehari: 08.00, 13.00, 16.00, 21.00 WIB</li>
-          <li>YouTube Shorts, Instagram Reels, Facebook Reels</li>
-          <li>Topik random: sains, sejarah, hewan, teknologi, luar angkasa</li>
-          <li>Visual dan kostum karakter menyesuaikan topik episode</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="ico">📰</div>
-        <h2>Page Facebook SzandoR</h2>
-        <p class="tagline">Berita crypto, IHSG &amp; ekonomi dunia</p>
-        <ul>
-          <li>3x sehari: pagi crypto, siang IHSG, malam ekonomi dunia</li>
-          <li>Bahasa Indonesia, singkat, angka konkret, bersumber</li>
-          <li>Tanpa sinyal trading, tanpa janji profit</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="ico">𝕏</div>
-        <h2>X @ox90_666</h2>
-        <p class="tagline">Garapan early &amp; FCFS</p>
-        <ul>
-          <li>Posting garapan airdrop/testnet early 3x sehari</li>
-          <li>Fokus yang terverifikasi dan masih sepi</li>
-          <li>Engagement harian ke akun-akun besar niche airdrop</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="ico">🤖</div>
-        <h2>Crypto Analysis Telegram Bot</h2>
-        <p class="tagline">Proyek · Python + CoinGecko API</p>
-        <ul>
-          <li>Tracking harga crypto real-time lewat perintah /price</li>
-          <li>Indikator RSI dan EMA crossover (/rsi, /ma)</li>
-          <li>Sinyal BUY/SELL/HOLD dari kombinasi EMA + RSI (/signal)</li>
-          <li>Chart harga dengan indikator EMA (/chart)</li>
-          <li>Stack: Python, python-telegram-bot, Pandas, NumPy, Matplotlib</li>
-        </ul>
-      </div>
-    </div>
+    <div class="row"><b>🎬 SzandoR Animasi</b><span>Animasi chibi 3D, 4x sehari di YouTube, Instagram, Facebook.</span></div>
+    <div class="row"><b>📰 Page Facebook SzandoR</b><span>Berita crypto, IHSG &amp; ekonomi dunia, 3x sehari.</span></div>
+    <div class="row"><b>𝕏 @ox90_666</b><span>Garapan airdrop/testnet early &amp; FCFS, 3x sehari.</span></div>
+    <div class="row"><b>🤖 Crypto Analysis Telegram Bot</b><span>Python + CoinGecko API: harga, RSI, EMA, sinyal, chart.</span></div>
   </section>
 
-  <section id="garapan">
-    <p class="kicker">Garapan</p>
-    <h2>Testnet yang Lagi Dikerjakan</h2>
-    <p class="lead">Garapan aktif yang dikerjakan rutin. Semua testnet/gratis — poin dan XP belum tentu jadi uang, jadi tidak ada klaim penghasilan di sini.</p>
-    <div class="proj">
-      <div class="card">
-        <div class="ico">📈</div>
-        <h2>Polyester Testnet</h2>
-        <p class="tagline">Garapan utama</p>
-        <ul>
-          <li>VIP 5 tercapai, lagi ngejar VIP 6</li>
-          <li>Bot volume + bot profit jalan otomatis</li>
-          <li>Claim aset paper harian</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="ico">⛓️</div>
-        <h2>QMS / Qwap</h2>
-        <ul>
-          <li>Faucet, swap, dan add liquidity testnet</li>
-          <li>Quest Discord dan quiz mingguan</li>
-          <li>Kumpulin Quanta points</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="ico">🪙</div>
-        <h2>Numen Cash</h2>
-        <ul>
-          <li>Launch mind coin, fuel, dan trading harian</li>
-          <li>Fokus naikin level dan XP testnet</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="ico">🪪</div>
-        <h2>Kin ID</h2>
-        <ul>
-          <li>Check-in dan task sosial harian</li>
-          <li>Username @dera di waitlist Kin Identity</li>
-        </ul>
-      </div>
-    </div>
-    <p class="note"><b>Main aman selalu:</b> garapan hanya yang gratis/testnet, wallet burner khusus, dan berhenti kalau ada langkah yang tidak aman. Reward testnet tidak pernah dijanjikan cair.</p>
-  </section>
-
-  <section id="skill">
-    <p class="kicker">Skill</p>
-    <h2>Yang Bisa Gue Kerjakan</h2>
-    <p class="lead">Skill inti dari CV — community management dan pertumbuhan media sosial — ditambah riset, otomasi, dan produksi konten yang dipakai tiap hari.</p>
+  <section>
+    <h2>Skill</h2>
     <div class="chips">
-      <span class="chip">👥 Community Management <span>· moderasi, AMA, retensi member</span></span>
-      <span class="chip">📈 Social Media Growth &amp; Engagement <span>· campaign, kontes, kolaborasi KOL</span></span>
-      <span class="chip">🔍 Riset airdrop &amp; testnet <span>· early/FCFS, vetting scam</span></span>
-      <span class="chip">🤖 Otomasi bot <span>· jadwal posting, bot trading testnet, watchdog</span></span>
-      <span class="chip">🎬 Produksi video animasi AI <span>· chibi 3D, render, caption, FYP polish</span></span>
-      <span class="chip">📱 Pengelolaan multi-platform <span>· YouTube, Instagram, Facebook, X</span></span>
-      <span class="chip">📰 Kurasi berita <span>· crypto, IHSG, ekonomi dunia</span></span>
-      <span class="chip">🌐 Web sederhana <span>· landing page &amp; deploy</span></span>
+      <span class="chip">Community Management</span>
+      <span class="chip">Social Media Growth</span>
+      <span class="chip">Riset Airdrop &amp; Testnet</span>
+      <span class="chip">Otomasi Bot</span>
+      <span class="chip">Produksi Animasi AI</span>
+      <span class="chip">Kurasi Berita</span>
     </div>
   </section>
 
-  <section id="kontak">
-    <p class="kicker">Kontak</p>
-    <h2>Gas, Mampir ke Kanal Gue</h2>
-    <p class="lead">Semua update garapan dan episode terbaru ada di sini.</p>
+  <section>
+    <h2>Kontak</h2>
+    <div class="links">
+      <a href="https://x.com/ox90_666" target="_blank" rel="noopener">𝕏 @ox90_666</a>
+      <a href="https://youtube.com/@ox90_666" target="_blank" rel="noopener">▶️ YouTube</a>
+      <a href="https://instagram.com/clipp_gangg" target="_blank" rel="noopener">📸 Instagram</a>
+      <a href="https://facebook.com/szandorr" target="_blank" rel="noopener">👍 Facebook</a>
+      <a href="https://github.com/Permana61" target="_blank" rel="noopener">💻 GitHub</a>
+      <a href="https://www.linkedin.com/in/ganda-permana/" target="_blank" rel="noopener">💼 LinkedIn</a>
+    </div>
   </section>
-
-  <div class="links">
-    <a href="https://x.com/ox90_666" target="_blank" rel="noopener"><span class="pi">𝕏</span><span>X / Twitter<small>@ox90_666 · garapan early tiap hari</small></span></a>
-    <a href="https://youtube.com/@ox90_666" target="_blank" rel="noopener"><span class="pi">▶️</span><span>YouTube<small>SzandoR Animasi · Shorts 4x sehari</small></span></a>
-    <a href="https://instagram.com/clipp_gangg" target="_blank" rel="noopener"><span class="pi">📸</span><span>Instagram<small>@clipp_gangg · Reels animasi</small></span></a>
-    <a href="https://facebook.com/szandorr" target="_blank" rel="noopener"><span class="pi">👍</span><span>Facebook<small>Page SzandoR · berita harian</small></span></a>
-    <a href="https://github.com/Permana61" target="_blank" rel="noopener"><span class="pi">💻</span><span>GitHub<small>Permana61 · proyek &amp; portofolio</small></span></a>
-    <a href="https://www.linkedin.com/in/ganda-permana/" target="_blank" rel="noopener"><span class="pi">💼</span><span>LinkedIn<small>Ganda Permana · profil profesional</small></span></a>
-  </div>
 
   <footer>
-    <span>© 2026 <b>SzandoR</b> · Ganda Permana Wadi</span>
+    <span>© 2026 SzandoR · szandor.loc.cc</span>
     <span>Gas terus, main aman 🚀</span>
   </footer>
 </div>
