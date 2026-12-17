@@ -236,7 +236,12 @@ footer .flogo{font-weight:900;letter-spacing:2.5px;color:var(--txt)}
 #btcChart{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
 .btc-tag{position:fixed;right:14px;bottom:14px;z-index:60;pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(8,20,40,.55);border:1px solid rgba(0,229,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.82rem;color:#d7f6ff;box-shadow:0 0 18px rgba(0,229,255,.18)}
 .btc-tag .dot{width:8px;height:8px;border-radius:50%;background:#00e5ff;box-shadow:0 0 10px #00e5ff;animation:btcPulse 1.6s ease-in-out infinite}
-.btc-tag b{color:#fff;font-variant-numeric:tabular-nums}
+.btc-tag{transition:border-color .25s,box-shadow .25s}
+.btc-tag b{color:#fff;font-variant-numeric:tabular-nums;transition:color .25s,text-shadow .25s}
+.btc-tag.flash-up{border-color:rgba(45,255,154,.8);box-shadow:0 0 22px rgba(45,255,154,.45)}
+.btc-tag.flash-up b{color:#2dff9a;text-shadow:0 0 12px rgba(45,255,154,.8)}
+.btc-tag.flash-down{border-color:rgba(255,92,122,.8);box-shadow:0 0 22px rgba(255,92,122,.45)}
+.btc-tag.flash-down b{color:#ff5c7a;text-shadow:0 0 12px rgba(255,92,122,.8)}
 .btc-tag .chg{font-variant-numeric:tabular-nums}
 .btc-tag .up{color:#2dff9a}.btc-tag .down{color:#ff5c7a}
 @keyframes btcPulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -534,6 +539,8 @@ footer .flogo{font-weight:900;letter-spacing:2.5px;color:var(--txt)}
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
   var data=[],shown=[],target=[],raf=null,phase=0,fails=0;
+  var tagEl=document.getElementById('btcTag'),lastPrice=null,flashTimer=null;
+  var ws=null,wsAlive=false,wsRetry=1000,restTimer=null;
   function resize(){
     W=window.innerWidth;H=window.innerHeight;
     cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -542,7 +549,17 @@ footer .flogo{font-weight:900;letter-spacing:2.5px;color:var(--txt)}
   window.addEventListener('resize',resize);
   function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
   function setTag(price,chg){
-    if(price)priceEl.textContent=fmt(price);
+    if(price){
+      priceEl.textContent=fmt(price);
+      if(lastPrice!==null&&price!==lastPrice){
+        tagEl.classList.remove('flash-up','flash-down');
+        void tagEl.offsetWidth;
+        tagEl.classList.add(price>lastPrice?'flash-up':'flash-down');
+        clearTimeout(flashTimer);
+        flashTimer=setTimeout(function(){tagEl.classList.remove('flash-up','flash-down')},450);
+      }
+      lastPrice=price;
+    }
     if(chg!==null&&chg!==undefined&&isFinite(chg)){
       chgEl.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% 24h';
       chgEl.className='chg '+(chg>=0?'up':'down');
@@ -643,8 +660,53 @@ footer .flogo{font-weight:900;letter-spacing:2.5px;color:var(--txt)}
       .catch(function(){return loadFrom('https://api.binance.com')})
       .catch(function(){fails++;fallback()});
   }
-  resize();load();
-  setInterval(function(){if(!document.hidden)load()},45000);
+  function livePrice(price,chg,newCandle){
+    if(!isFinite(price))return;
+    if(target.length){
+      if(newCandle){target.push(price);shown.push(shown[shown.length-1]);target=target.slice(-120);shown=shown.slice(-120);data=target.slice()}
+      else target[target.length-1]=price;
+    }
+    setTag(price,chg);
+    if(reduced)draw(0);else kick();
+  }
+  var WS_HOSTS=['wss://data-stream.binance.vision','wss://stream.binance.com:9443'];
+  var wsHostIdx=0;
+  function connectWS(){
+    if(document.hidden)return;
+    try{ws=new WebSocket(WS_HOSTS[wsHostIdx]+'/stream?streams=btcusdt@miniTicker/btcusdt@kline_1m')}catch(e){scheduleReconnect();return}
+    ws.onopen=function(){wsAlive=true;wsRetry=1000;stopRestPoll()};
+    ws.onmessage=function(ev){
+      try{
+        var m=JSON.parse(ev.data),d=m.data||m;
+        if(d.e==='24hrMiniTicker'){
+          var c=parseFloat(d.c),o=parseFloat(d.o);
+          livePrice(c,o?(c-o)/o*100:null,false);
+        }else if(d.e==='kline'&&d.k){
+          livePrice(parseFloat(d.k.c),null,!!d.k.x);
+        }
+      }catch(e){}
+    };
+    ws.onclose=function(){wsAlive=false;scheduleReconnect()};
+    ws.onerror=function(){try{ws.close()}catch(e){}};
+  }
+  function scheduleReconnect(){
+    startRestPoll();
+    if(document.hidden)return;
+    wsHostIdx=(wsHostIdx+1)%WS_HOSTS.length;
+    setTimeout(connectWS,wsRetry);
+    wsRetry=Math.min(wsRetry*2,30000);
+  }
+  function startRestPoll(){
+    if(restTimer)return;
+    restTimer=setInterval(function(){if(!document.hidden&&!wsAlive)load()},15000);
+  }
+  function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null}}
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){if(ws){try{ws.close()}catch(e){}wsAlive=false}}
+    else if(!wsAlive){load();connectWS()}
+  });
+  resize();load();connectWS();
+  startRestPoll();
 })();
 </script>
 </body>
