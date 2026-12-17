@@ -64,7 +64,8 @@ nav a:hover::after,nav a.active::after{width:100%}
 #menuBtn{display:none;background:var(--glass);border:1px solid var(--line);border-radius:10px;color:var(--txt);
   font-size:22px;line-height:1;padding:8px 13px;cursor:pointer}
 
-main{position:relative}
+main{position:relative;z-index:1}
+footer{position:relative;z-index:1}
 section{padding:104px 6% 76px;max-width:1280px;margin:0 auto}
 .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
   color:var(--cyan);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);
@@ -231,6 +232,15 @@ footer .flogo{font-weight:900;letter-spacing:2.5px;color:var(--txt)}
   .stat.wide{grid-column:auto}
   .btn{padding:13px 22px}
 }
+/* Live BTC chart background */
+#btcChart{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+.btc-tag{position:fixed;right:14px;bottom:14px;z-index:60;pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(8,20,40,.55);border:1px solid rgba(0,229,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.82rem;color:#d7f6ff;box-shadow:0 0 18px rgba(0,229,255,.18)}
+.btc-tag .dot{width:8px;height:8px;border-radius:50%;background:#00e5ff;box-shadow:0 0 10px #00e5ff;animation:btcPulse 1.6s ease-in-out infinite}
+.btc-tag b{color:#fff;font-variant-numeric:tabular-nums}
+.btc-tag .chg{font-variant-numeric:tabular-nums}
+.btc-tag .up{color:#2dff9a}.btc-tag .down{color:#ff5c7a}
+@keyframes btcPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(max-width:460px){.btc-tag{right:10px;bottom:10px;font-size:.76rem;padding:7px 11px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -240,6 +250,8 @@ footer .flogo{font-weight:900;letter-spacing:2.5px;color:var(--txt)}
 </head>
 <body>
 <div class="bg-fx" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<canvas id="btcChart" aria-hidden="true"></canvas>
+<div class="btc-tag" id="btcTag" aria-hidden="true"><span class="dot"></span><span>BTC</span><b id="btcPrice">…</b><span class="chg" id="btcChg"></span></div>
 
 <header>
   <a class="logo" href="#home" aria-label="SZANDOR — home">SZAND<span>OR</span></a>
@@ -514,6 +526,126 @@ footer .flogo{font-weight:900;letter-spacing:2.5px;color:var(--txt)}
     if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));
   }),{rootMargin:'-40% 0px -55% 0px'});
   document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('btcChart'),ctx=cv.getContext('2d');
+  var priceEl=document.getElementById('btcPrice'),chgEl=document.getElementById('btcChg');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+  var data=[],shown=[],target=[],raf=null,phase=0,fails=0;
+  function resize(){
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(reduced)draw(0);
+  }
+  window.addEventListener('resize',resize);
+  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function setTag(price,chg){
+    if(price)priceEl.textContent=fmt(price);
+    if(chg!==null&&chg!==undefined&&isFinite(chg)){
+      chgEl.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% 24h';
+      chgEl.className='chg '+(chg>=0?'up':'down');
+    }
+  }
+  function draw(t){
+    if(!W||shown.length<2)return;
+    ctx.clearRect(0,0,W,H);
+    var min=Math.min.apply(null,shown),max=Math.max.apply(null,shown);
+    if(max-min<1){max+=1;min-=1}
+    var pad=(max-min)*0.18;min-=pad;max+=pad;
+    var top=H*0.16,bot=H*0.94,n=shown.length;
+    function X(i){return i/(n-1)*W}
+    function Y(v){return bot-(v-min)/(max-min)*(bot-top)}
+    // grid
+    ctx.strokeStyle='rgba(0,229,255,0.06)';ctx.lineWidth=1;
+    for(var g=1;g<5;g++){var gy=top+(bot-top)*g/5;ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke()}
+    // area fill
+    var grad=ctx.createLinearGradient(0,top,0,bot);
+    grad.addColorStop(0,'rgba(0,229,255,0.20)');
+    grad.addColorStop(0.6,'rgba(150,80,255,0.10)');
+    grad.addColorStop(1,'rgba(150,80,255,0)');
+    ctx.beginPath();
+    for(var i=0;i<n;i++){var x=X(i),y=Y(shown[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.lineTo(W,bot);ctx.lineTo(0,bot);ctx.closePath();
+    ctx.fillStyle=grad;ctx.fill();
+    // line with neon gradient + glow
+    var lg=ctx.createLinearGradient(0,0,W,0);
+    lg.addColorStop(0,'rgba(150,80,255,0.85)');
+    lg.addColorStop(1,'rgba(0,229,255,0.95)');
+    ctx.beginPath();
+    for(var j=0;j<n;j++){var x2=X(j),y2=Y(shown[j]);j?ctx.lineTo(x2,y2):ctx.moveTo(x2,y2)}
+    ctx.strokeStyle=lg;ctx.lineWidth=2;ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.shadowColor='rgba(0,229,255,0.8)';ctx.shadowBlur=12;
+    ctx.stroke();ctx.shadowBlur=0;
+    // last point pulse
+    var lx=X(n-1),ly=Y(shown[n-1]);
+    var r=reduced?4:4+Math.sin(t/350)*1.6;
+    ctx.beginPath();ctx.arc(lx-2,ly,Math.max(r,2.5),0,Math.PI*2);
+    ctx.fillStyle='#00e5ff';ctx.shadowColor='#00e5ff';ctx.shadowBlur=16;ctx.fill();ctx.shadowBlur=0;
+  }
+  function tick(t){
+    raf=null;
+    if(document.hidden)return;
+    var moving=false;
+    for(var i=0;i<shown.length;i++){
+      var d=target[i]-shown[i];
+      if(Math.abs(d)>0.01){shown[i]+=d*0.045;moving=true}else shown[i]=target[i];
+    }
+    draw(t||0);
+    if(moving||!reduced)raf=requestAnimationFrame(tick);
+  }
+  function kick(){if(!raf&&!document.hidden)raf=requestAnimationFrame(tick)}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});
+  function applyData(prices,price,chg){
+    data=prices;target=prices.slice();
+    if(shown.length!==target.length)shown=target.slice();
+    setTag(price,chg);
+    if(reduced)draw(0);else kick();
+  }
+  function fallback(){
+    // CoinGecko simple price as last-resort live point
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){
+        var p=j.bitcoin.usd,c=j.bitcoin.usd_24h_change;
+        if(data.length){var d=data.slice();d.push(p);applyData(d.slice(-120),p,c)}
+        else{
+          var seed=[];for(var i=0;i<120;i++)seed.push(p*(1+Math.sin(i/9)*0.0015+(i-120)*0.000004));
+          seed[119]=p;applyData(seed,p,c);
+        }
+      })
+      .catch(function(){
+        if(!data.length){
+          // static decorative wave so background is never empty
+          var seed=[],base=100000;
+          for(var i=0;i<120;i++)seed.push(base+Math.sin(i/11)*900+Math.sin(i/4.3)*350+i*14);
+          applyData(seed,null,null);priceEl.textContent='live…';
+        }
+      });
+  }
+  function loadFrom(host){
+    var klines=fetch(host+'/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=120')
+      .then(function(r){if(!r.ok)throw 0;return r.json()});
+    var tick24=fetch(host+'/api/v3/ticker/24hr?symbol=BTCUSDT')
+      .then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
+    return Promise.all([klines,tick24]).then(function(res){
+      if(!Array.isArray(res[0]))throw 0;
+      var prices=res[0].map(function(k){return parseFloat(k[4])}).filter(isFinite);
+      if(prices.length<2)throw 0;
+      var last=prices[prices.length-1];
+      var chg=res[1]?parseFloat(res[1].priceChangePercent):null;
+      fails=0;applyData(prices,last,chg);
+    });
+  }
+  function load(){
+    loadFrom('https://data-api.binance.vision')
+      .catch(function(){return loadFrom('https://api.binance.com')})
+      .catch(function(){fails++;fallback()});
+  }
+  resize();load();
+  setInterval(function(){if(!document.hidden)load()},45000);
+})();
 </script>
 </body>
 </html>
