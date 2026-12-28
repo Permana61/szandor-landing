@@ -1,711 +1,560 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SZANDOR — Web3 Community Builder &amp; Digital Growth Strategist</title>
-<meta name="description" content="SzandoR (Ganda Permana Wadi) — Web3 Community Builder, Digital Growth Strategist, Airdrop &amp; Testnet Researcher and Digital Creator from Indonesia. Building Beyond The Digital Frontier.">
-<meta name="author" content="SzandoR">
-<meta name="theme-color" content="#05070f">
-<link rel="canonical" href="https://szandor.loc.cc/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SZANDOR">
-<meta property="og:title" content="SZANDOR — Web3 Community Builder &amp; Digital Growth Strategist">
-<meta property="og:description" content="Building communities, growing ecosystems, and exploring the future of Web3 through research, creativity, and technology.">
-<meta property="og:url" content="https://szandor.loc.cc/">
-<meta property="og:image" content="https://szandor.loc.cc/profile.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SZANDOR — Web3 Community Builder &amp; Digital Growth Strategist">
-<meta name="twitter:description" content="Building Beyond The Digital Frontier.">
-<meta name="twitter:image" content="https://szandor.loc.cc/profile.jpg">
-<link rel="icon" href="profile.jpg">
+<title>SzandoR — Web3 Community Manager</title>
+<meta name="description" content="SzandoR — Web3 Community Manager & Social Media Growth specialist from Sumedang, Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#05070f;--bg2:#0a0f22;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.07);
-  --line:rgba(140,170,255,.16);--txt:#f2f5ff;--mut:#a7b3d1;--cyan:#22d3ee;--cyan2:#00abf0;
-  --purple:#a855f7;--pink:#ec4899;--grad:linear-gradient(92deg,var(--cyan),var(--purple));
-  --radius:20px;
+  --cream:#F4EEE3; --sand:#E6D5B8; --sand2:#DCC7A3;
+  --ink:#141210; --muted:#5c564c; --terra:#C65A3A;
+  --blue:#cfe0ef; --mint:#d3e8d8; --blush:#f3d9d2; --yellow:#f5e6bd; --lav:#ddd6f0;
 }
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;line-height:1.65;overflow-x:hidden}
-::selection{background:var(--purple);color:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 55%,var(--sand) 100%);
+  color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--terra);color:#fff}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
-img{max-width:100%}
+.serif{font-family:'Fraunces','Playfair Display',Georgia,serif}
+em.accent{font-style:italic;color:var(--terra);font-weight:600}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.wrap{max-width:1280px;margin:0 auto;padding:0 6vw}
 
-/* animated background */
-.bg-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
-  radial-gradient(900px 600px at 85% -10%,rgba(168,85,247,.20),transparent 60%),
-  radial-gradient(900px 650px at -10% 25%,rgba(34,211,238,.16),transparent 60%),
-  linear-gradient(180deg,#05070f,#070b1a 55%,#05070f)}
-.bg-fx::before{content:"";position:absolute;inset:0;
-  background-image:linear-gradient(rgba(120,160,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.055) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
-          mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%)}
-.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 16s ease-in-out infinite alternate}
-.orb.a{width:420px;height:420px;background:#0e7490;top:-140px;right:-80px}
-.orb.b{width:380px;height:380px;background:#6d28d9;top:38%;left:-160px;animation-delay:-6s}
-.orb.c{width:300px;height:300px;background:#155e75;bottom:-120px;right:12%;animation-delay:-11s}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-50px,60px) scale(1.12)}}
+/* ---------- Preloader ---------- */
+#preloader{position:fixed;inset:0;background:var(--cream);z-index:200;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:transform .8s cubic-bezier(.76,0,.24,1)}
+#preloader.done{transform:translateY(-100%)}
+#preloader .name{font-family:'Fraunces',serif;font-size:clamp(34px,6vw,58px);font-weight:600}
+#preloader .name span{color:var(--terra);font-style:italic}
+#pre-count{font-size:13px;letter-spacing:.3em;color:var(--muted)}
+#pre-bar{width:180px;height:2px;background:#ddd2bd;overflow:hidden;border-radius:2px}
+#pre-fill{height:100%;width:0;background:var(--terra)}
 
-/* header */
-header{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;
-  padding:16px 6%;background:rgba(5,7,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line)}
-.logo{font-size:24px;font-weight:900;letter-spacing:3px}
-.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{display:flex;gap:30px}
-nav a{font-weight:600;font-size:15px;color:var(--mut);transition:.25s;position:relative;padding:4px 0}
-nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad);transition:.3s}
-nav a:hover,nav a.active{color:var(--txt)}
-nav a:hover::after,nav a.active::after{width:100%}
-#menuBtn{display:none;background:var(--glass);border:1px solid var(--line);border-radius:10px;color:var(--txt);
-  font-size:22px;line-height:1;padding:8px 13px;cursor:pointer}
+/* ---------- Custom cursor ---------- */
+#cursor{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--ink);
+  pointer-events:none;z-index:150;transform:translate(-50%,-50%);
+  transition:width .25s,height .25s,background .25s;mix-blend-mode:multiply}
+#cursor.big{width:44px;height:44px;background:rgba(198,90,58,.35)}
+@media(pointer:coarse){#cursor{display:none}}
 
-main{position:relative;z-index:1}
-footer{position:relative;z-index:1}
-section{padding:104px 6% 76px;max-width:1280px;margin:0 auto}
-.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
-  color:var(--cyan);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);
-  padding:6px 16px;border-radius:999px;margin-bottom:18px}
-h2.title{font-size:clamp(30px,4.6vw,44px);font-weight:850;line-height:1.15;letter-spacing:-.5px}
-h2.title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mut);max-width:680px;margin-top:14px;font-size:17px}
-.head{margin-bottom:48px}
-.head.center{text-align:center}.head.center .sub{margin-left:auto;margin-right:auto}
+/* ---------- Nav pill ---------- */
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:100;
+  display:flex;align-items:center;gap:4px;padding:7px 10px 7px 7px;
+  background:rgba(250,246,238,.82);backdrop-filter:blur(14px);
+  border:1px solid rgba(20,18,16,.08);border-radius:999px;
+  box-shadow:0 12px 34px rgba(80,60,30,.16);
+  transition:padding .45s cubic-bezier(.76,0,.24,1)}
+nav .avatar{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--ink);color:var(--cream);font-family:'Fraunces',serif;font-weight:600;font-size:18px}
+nav .links{display:flex;gap:2px;overflow:hidden;max-width:560px;opacity:1;
+  transition:max-width .45s cubic-bezier(.76,0,.24,1),opacity .3s}
+nav.collapsed .links{max-width:0;opacity:0}
+nav:hover .links{max-width:560px;opacity:1}
+nav .links a{padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:500;white-space:nowrap;
+  border:1px solid transparent;transition:.25s}
+nav .links a:hover{border-color:var(--ink)}
+nav .lang{margin-left:6px;padding:7px 12px;border-radius:999px;background:var(--ink);color:var(--cream);
+  font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer;border:none;font-family:inherit}
+nav .lang:hover{background:var(--terra)}
 
-/* hero */
-.hero{min-height:100svh;display:flex;align-items:center;gap:56px;padding-top:150px}
-.hero-text{flex:1.15;min-width:0}
-.hero h1{font-size:clamp(52px,9vw,104px);font-weight:950;letter-spacing:2px;line-height:1.02;
-  background:linear-gradient(92deg,#fff 20%,var(--cyan) 55%,var(--purple) 90%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .role{font-size:clamp(19px,3vw,27px);font-weight:750;margin-top:16px;color:var(--txt)}
-.hero .role em{font-style:normal;color:var(--cyan)}
-.hero .quote{color:var(--mut);font-size:clamp(16px,2vw,18.5px);max-width:580px;margin-top:16px}
-.hero .tagline{margin-top:22px;font-size:14px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--purple)}
-.btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:14px;font-weight:750;font-size:15.5px;
-  border:1px solid transparent;transition:.3s;cursor:pointer}
-.btn.primary{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(124,58,237,.4)}
-.btn.primary:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(34,211,238,.45)}
-.btn.glass{background:var(--glass);border-color:var(--line);color:var(--txt);backdrop-filter:blur(10px)}
-.btn.glass:hover{transform:translateY(-3px);border-color:var(--cyan);color:var(--cyan)}
-.socials{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
-.socials a{width:46px;height:46px;border:1px solid var(--line);background:var(--glass);border-radius:14px;
-  display:grid;place-items:center;font-weight:800;font-size:16px;color:var(--mut);transition:.3s;backdrop-filter:blur(8px)}
-.socials a:hover{color:#fff;border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 10px 24px rgba(34,211,238,.3)}
-.hero-visual{flex:.85;display:flex;justify-content:center}
-.photo-wrap{position:relative;width:min(380px,80vw);aspect-ratio:1}
-.photo-wrap::before,.photo-wrap::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent}
-.photo-wrap::before{border-top-color:var(--cyan);border-bottom-color:var(--purple);animation:spin 10s linear infinite;filter:drop-shadow(0 0 12px rgba(34,211,238,.7))}
-.photo-wrap::after{inset:14px;border-left-color:var(--purple);border-right-color:var(--cyan);animation:spinR 14s linear infinite;opacity:.7}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes spinR{to{transform:rotate(-360deg)}}
-.photo-wrap .halo{position:absolute;inset:26px;border-radius:50%;background:var(--grad);filter:blur(38px);opacity:.45}
-.photo-wrap img{position:absolute;inset:30px;width:calc(100% - 60px);height:calc(100% - 60px);object-fit:cover;
-  border-radius:50%;border:2px solid rgba(255,255,255,.22)}
-.badge{position:absolute;z-index:2;background:rgba(10,15,34,.82);border:1px solid var(--line);border-radius:14px;
-  padding:10px 16px;font-size:13px;font-weight:700;backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.45);
-  animation:float 5s ease-in-out infinite}
-.badge small{display:block;color:var(--mut);font-weight:600;font-size:11.5px}
-.badge b{color:var(--cyan)}
-.badge.one{top:6%;left:-4%}
-.badge.two{bottom:8%;right:-4%;animation-delay:-2.5s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* ---------- Sections ---------- */
+section{padding:16vh 0 10vh;position:relative}
+.num{font-size:12px;letter-spacing:.3em;color:var(--terra);font-weight:700}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(42px,7vw,88px);margin:18px 0 26px}
+.lead{font-size:clamp(16px,1.6vw,19px);line-height:1.65;color:var(--muted);max-width:560px}
+.split{display:grid;grid-template-columns:1.25fr .75fr;gap:5vw;align-items:start}
+.split .lead{margin-top:96px}
+@media(max-width:820px){.split{grid-template-columns:1fr}.split .lead{margin-top:0}}
 
-/* glass cards + grids */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.35s;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.6),rgba(168,85,247,.6),transparent);opacity:0;transition:.35s}
-.card:hover{transform:translateY(-8px);border-color:rgba(34,211,238,.45);background:var(--glass2);box-shadow:0 22px 44px rgba(0,0,0,.45)}
-.card:hover::before{opacity:1}
-.ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:27px;
-  background:linear-gradient(140deg,rgba(34,211,238,.18),rgba(168,85,247,.18));border:1px solid var(--line)}
-.card h3{margin:20px 0 9px;font-size:20px;font-weight:800}
-.card p{color:var(--mut);font-size:15px}
+/* reveal */
+.rv{opacity:0;transform:translateY(42px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
 
-/* about */
-.about-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:44px;align-items:start}
-.about-grid p{color:var(--mut);font-size:17px;margin-bottom:18px}
-.about-grid p b{color:var(--txt)}
-.focus{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.chip{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:8px 17px;
-  font-weight:650;font-size:14px;transition:.25s;backdrop-filter:blur(8px)}
-.chip:hover{border-color:var(--purple);color:#fff;transform:translateY(-2px)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.stat{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;
-  text-align:center;backdrop-filter:blur(12px);transition:.3s}
-.stat:hover{transform:translateY(-6px);border-color:rgba(168,85,247,.5)}
-.stat b{display:block;font-size:clamp(32px,4.5vw,44px);font-weight:900;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--mut);font-size:14px}
-.stat.wide{grid-column:1/-1}
+/* ---------- Hero ---------- */
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:14vh}
+.hero-meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:7vh}
+#home h1{font-size:clamp(56px,11vw,148px)}
+.hero-role{margin-top:34px;font-size:clamp(17px,2vw,22px);color:var(--muted);max-width:640px;line-height:1.55}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10vh;flex-wrap:wrap;gap:16px}
+.scroll-cue{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue::after{content:" ↓";color:var(--terra);animation:bob 1.6s ease-in-out infinite;display:inline-block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.handle{font-weight:600;border-bottom:2px solid var(--terra);padding-bottom:2px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
+.stat{background:rgba(255,255,255,.55);border:1px solid rgba(20,18,16,.08);border-radius:20px;
+  padding:18px 24px;transform:rotate(-1.5deg);transition:.35s}
+.stat:nth-child(2){transform:rotate(1.5deg)}
+.stat:nth-child(3){transform:rotate(-.8deg)}
+.stat:hover{transform:rotate(0) translateY(-4px)}
+.stat b{font-family:'Fraunces',serif;font-size:34px;display:block}
+.stat b i{color:var(--terra);font-style:italic}
+.stat span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
-/* skills */
-.skill-card h3{margin-top:0}
-.skill-card ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:9px}
-.skill-card li{font-size:13.5px;font-weight:650;color:var(--mut);border:1px solid var(--line);
-  background:rgba(255,255,255,.03);padding:7px 14px;border-radius:999px;transition:.25s}
-.skill-card li:hover{color:#fff;border-color:var(--cyan)}
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:56px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{border-radius:28px;padding:38px;min-height:300px;display:flex;flex-direction:column;
+  justify-content:space-between;gap:26px;border:1px solid rgba(20,18,16,.07);
+  box-shadow:0 18px 44px rgba(80,60,30,.12);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.card:hover{transform:rotate(0deg) translateY(-8px)!important}
+.card.tilt-l{transform:rotate(-2deg)} .card.tilt-r{transform:rotate(2deg)}
+.card .visual{font-family:'Fraunces',serif;font-size:clamp(30px,4vw,46px);font-weight:600;line-height:1.1}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:#45403a;line-height:1.6;font-size:15.5px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 12px;border:1px solid rgba(20,18,16,.3);border-radius:999px}
+.arrow-link{font-weight:600;font-size:15px}
+.arrow-link i{font-style:normal;color:var(--terra);display:inline-block;transition:transform .3s}
+.arrow-link:hover i{transform:translate(3px,-3px)}
+.bg-blue{background:var(--blue)} .bg-mint{background:var(--mint)}
+.bg-blush{background:var(--blush)} .bg-yellow{background:var(--yellow)} .bg-lav{background:var(--lav)}
 
-/* portfolio */
-.project{padding:0;display:flex;flex-direction:column}
-.thumb{height:170px;position:relative;display:grid;place-items:center;font-size:64px;overflow:hidden}
-.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,7,15,.55))}
-.thumb span{position:relative;z-index:1;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));transition:.4s}
-.project:hover .thumb span{transform:scale(1.14) rotate(-3deg)}
-.t1{background:linear-gradient(135deg,#7c3aed,#ec4899)}
-.t2{background:linear-gradient(135deg,#0369a1,#22d3ee)}
-.t3{background:linear-gradient(135deg,#111827,#6d28d9)}
-.t4{background:linear-gradient(135deg,#0f766e,#22d3ee)}
-.project .body{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}
-.project h3{margin:0 0 9px}
-.project .meta{font-size:13px;color:var(--cyan);font-weight:700;letter-spacing:.4px;margin-bottom:10px}
-.project .tech{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
-.project .tech li{list-style:none;font-size:12.5px;font-weight:650;color:var(--mut);
-  border:1px solid var(--line);padding:5px 12px;border-radius:999px}
-.project .actions{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
-.btn.small{padding:11px 22px;font-size:14px;border-radius:12px}
+/* ---------- Experience accordion ---------- */
+.exp{margin-top:52px;border-top:1px solid rgba(20,18,16,.16)}
+.exp-row{border-bottom:1px solid rgba(20,18,16,.16)}
+.exp-head{width:100%;background:none;border:none;font-family:inherit;cursor:pointer;text-align:left;
+  display:grid;grid-template-columns:56px 1fr auto 30px;align-items:center;gap:18px;padding:26px 6px;color:var(--ink)}
+.exp-ava{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+  font-family:'Fraunces',serif;font-weight:600;font-size:20px;transform:rotate(-3deg)}
+.exp-head h3{font-size:clamp(18px,2.4vw,25px);font-family:'Fraunces',serif;font-weight:600}
+.exp-head .when{font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.exp-head .chev{font-size:20px;color:var(--terra);transition:transform .4s;text-align:center}
+.exp-row.open .chev{transform:rotate(180deg)}
+.exp-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.22,1,.36,1)}
+.exp-body-in{padding:0 6px 30px 80px;color:var(--muted);line-height:1.7;max-width:760px}
+@media(max-width:640px){.exp-body-in{padding-left:6px}.exp-head{grid-template-columns:46px 1fr 26px}.exp-head .when{display:none}}
 
-/* timeline */
-.timeline{position:relative;max-width:820px;margin:0 auto;padding-left:34px}
-.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
-  background:linear-gradient(180deg,var(--cyan),var(--purple),transparent)}
-.t-item{position:relative;padding-bottom:38px}
-.t-item:last-child{padding-bottom:0}
-.t-item::before{content:"";position:absolute;left:-34px;top:7px;width:20px;height:20px;border-radius:50%;
-  background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.8)}
-.t-item .when{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan)}
-.t-item h3{font-size:21px;font-weight:800;margin:6px 0 4px}
-.t-item .where{color:var(--purple);font-weight:700;font-size:15px}
-.t-item p{color:var(--mut);margin-top:8px;max-width:640px}
+/* ---------- Toolkit fan ---------- */
+.fan{display:flex;justify-content:center;margin-top:70px;padding:0 10px}
+.fan-card{width:min(210px,26vw);aspect-ratio:3/4.1;border-radius:24px;padding:24px 20px;flex:none;
+  margin-left:-34px;border:1px solid rgba(20,18,16,.08);box-shadow:0 16px 38px rgba(80,60,30,.16);
+  display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.fan-card:first-child{margin-left:0}
+.fan-card:nth-child(1){transform:rotate(-9deg) translateY(16px)}
+.fan-card:nth-child(2){transform:rotate(-4.5deg) translateY(4px)}
+.fan-card:nth-child(3){transform:rotate(0deg)}
+.fan-card:nth-child(4){transform:rotate(4.5deg) translateY(4px)}
+.fan-card:nth-child(5){transform:rotate(9deg) translateY(16px)}
+.fan:hover .fan-card:nth-child(1){transform:rotate(-13deg) translate(-26px,20px)}
+.fan:hover .fan-card:nth-child(5){transform:rotate(13deg) translate(26px,20px)}
+.fan-card .ico{font-size:30px}
+.fan-card h3{font-family:'Fraunces',serif;font-size:21px;line-height:1.15}
+.fan-card p{font-size:12.5px;color:#45403a;line-height:1.5;margin-top:6px}
 
-/* insights */
-.insight .tag{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--purple)}
-.insight h3{margin-top:12px}
-.soon{display:inline-block;margin-top:18px;font-size:13px;font-weight:750;color:var(--cyan);
-  border:1px dashed rgba(34,211,238,.5);padding:7px 16px;border-radius:999px}
+/* ---------- Marquee ---------- */
+.marquee{overflow:hidden;padding:26px 0;border-top:1px solid rgba(20,18,16,.16);
+  border-bottom:1px solid rgba(20,18,16,.16);margin:6vh 0 0;transform:rotate(-1deg) scale(1.02);
+  background:rgba(255,255,255,.35)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+.marquee span{font-family:'Fraunces',serif;font-size:clamp(24px,3.4vw,40px);font-weight:600;
+  padding:0 26px;white-space:nowrap}
+.marquee span i{color:var(--terra);font-style:italic}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
-/* contact */
-.contact-box{background:linear-gradient(140deg,rgba(34,211,238,.10),rgba(168,85,247,.12));
-  border:1px solid var(--line);border-radius:28px;padding:56px 8%;text-align:center;
-  backdrop-filter:blur(14px);position:relative;overflow:hidden}
-.contact-box h2{font-size:clamp(30px,5vw,46px);font-weight:900}
-.contact-box h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.contact-box p{color:var(--mut);max-width:560px;margin:16px auto 0;font-size:17px}
-.contact-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px}
-.contact-links a{background:rgba(5,7,15,.55);border:1px solid var(--line);border-radius:14px;
-  padding:15px 26px;font-weight:750;transition:.3s}
-.contact-links a:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-4px)}
+/* ---------- Content list ---------- */
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:56px;align-items:start}
+@media(max-width:900px){.content-grid{grid-template-columns:1fr}}
+.featured{border-radius:28px;padding:42px;background:var(--ink);color:var(--cream);
+  transform:rotate(-1.6deg);transition:transform .45s;min-height:380px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.featured:hover{transform:rotate(0) translateY(-6px)}
+.featured .visual{font-family:'Fraunces',serif;font-size:clamp(34px,4.6vw,54px);font-weight:600;line-height:1.08}
+.featured p{color:#cfc7b8;line-height:1.65}
+.featured .arrow-link{color:var(--cream)}
+.post-list{perspective:900px;display:flex;flex-direction:column;gap:16px}
+.post{display:flex;justify-content:space-between;align-items:center;gap:18px;background:rgba(255,255,255,.6);
+  border:1px solid rgba(20,18,16,.08);border-radius:20px;padding:22px 26px;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s}
+.post:nth-child(1){transform:rotateX(0deg)}
+.post:nth-child(2){transform:rotateX(7deg) scale(.985)}
+.post:nth-child(3){transform:rotateX(13deg) scale(.97)}
+.post:nth-child(4){transform:rotateX(18deg) scale(.955)}
+.post:hover{transform:rotateX(0) scale(1.01);background:#fff}
+.post h3{font-family:'Fraunces',serif;font-size:20px;font-weight:600}
+.post small{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.post .go{color:var(--terra);font-size:20px;flex:none}
 
-footer{border-top:1px solid var(--line);padding:30px 6%;display:flex;flex-wrap:wrap;gap:10px;
-  justify-content:space-between;color:var(--mut);font-size:14px;max-width:1280px;margin:0 auto}
-footer .flogo{font-weight:900;letter-spacing:2.5px;color:var(--txt)}
-
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-.reveal.show{opacity:1;transform:none}
-
-@media(max-width:1020px){
-  .about-grid{grid-template-columns:1fr}
-}
-@media(max-width:880px){
-  header{padding:14px 6%}
-  #menuBtn{display:block}
-  nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
-    background:rgba(7,11,26,.97);padding:0 6%;max-height:0;overflow:hidden;transition:.35s;
-    border-bottom:1px solid transparent}
-  nav.open{max-height:460px;padding:10px 6% 18px;border-bottom-color:var(--line)}
-  nav a{padding:13px 0;border-bottom:1px solid rgba(140,170,255,.1);font-size:16px}
-  section{padding:78px 6% 56px}
-  .hero{flex-direction:column-reverse;text-align:center;padding-top:128px;gap:44px;min-height:auto}
-  .hero .quote{margin-left:auto;margin-right:auto}
-  .btns,.socials{justify-content:center}
-  .badge.one{left:0}.badge.two{right:0}
-  .contact-box{padding:44px 6%}
-}
-@media(max-width:460px){
-  .stats{grid-template-columns:1fr}
-  .stat.wide{grid-column:auto}
-  .btn{padding:13px 22px}
-}
-/* Live BTC chart background */
-#btcChart{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
-.btc-tag{position:fixed;right:14px;bottom:14px;z-index:60;pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(8,20,40,.55);border:1px solid rgba(0,229,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.82rem;color:#d7f6ff;box-shadow:0 0 18px rgba(0,229,255,.18)}
-.btc-tag .dot{width:8px;height:8px;border-radius:50%;background:#00e5ff;box-shadow:0 0 10px #00e5ff;animation:btcPulse 1.6s ease-in-out infinite}
-.btc-tag{transition:border-color .25s,box-shadow .25s}
-.btc-tag b{color:#fff;font-variant-numeric:tabular-nums;transition:color .25s,text-shadow .25s}
-.btc-tag.flash-up{border-color:rgba(45,255,154,.8);box-shadow:0 0 22px rgba(45,255,154,.45)}
-.btc-tag.flash-up b{color:#2dff9a;text-shadow:0 0 12px rgba(45,255,154,.8)}
-.btc-tag.flash-down{border-color:rgba(255,92,122,.8);box-shadow:0 0 22px rgba(255,92,122,.45)}
-.btc-tag.flash-down b{color:#ff5c7a;text-shadow:0 0 12px rgba(255,92,122,.8)}
-.btc-tag .chg{font-variant-numeric:tabular-nums}
-.btc-tag .up{color:#2dff9a}.btc-tag .down{color:#ff5c7a}
-@keyframes btcPulse{0%,100%{opacity:1}50%{opacity:.35}}
-@media(max-width:460px){.btc-tag{right:10px;bottom:10px;font-size:.76rem;padding:7px 11px}}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none}
-}
+/* ---------- Contact / CTA ---------- */
+#contact{text-align:left;padding-bottom:8vh}
+.cta-big{font-size:clamp(52px,10vw,132px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);
+  padding:17px 32px;border-radius:999px;font-weight:600;font-size:16px;margin-top:40px;transition:.3s}
+.btn:hover{background:var(--terra);transform:translateY(-3px)}
+.btn i{font-style:normal}
+.contact-rows{margin-top:64px;border-top:1px solid rgba(20,18,16,.16)}
+.contact-rows a{display:flex;justify-content:space-between;align-items:center;padding:26px 6px;
+  border-bottom:1px solid rgba(20,18,16,.16);font-family:'Fraunces',serif;
+  font-size:clamp(24px,4vw,40px);font-weight:600;transition:.3s}
+.contact-rows a:hover{padding-left:20px;color:var(--terra)}
+.contact-rows a small{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted)}
+footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:34px 6vw 44px;border-top:1px solid rgba(20,18,16,.14);font-size:13.5px;color:var(--muted)}
+footer a{font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--terra);margin-left:22px}
 </style>
 </head>
 <body>
-<div class="bg-fx" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
-<canvas id="btcChart" aria-hidden="true"></canvas>
-<div class="btc-tag" id="btcTag" aria-hidden="true"><span class="dot"></span><span>BTC</span><b id="btcPrice">…</b><span class="chg" id="btcChg"></span></div>
 
-<header>
-  <a class="logo" href="#home" aria-label="SZANDOR — home">SZAND<span>OR</span></a>
-  <button id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">☰</button>
-  <nav id="nav" aria-label="Main navigation">
-    <a href="#home" class="active">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#skills">Skills</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#experience">Experience</a>
-    <a href="#insights">Insights</a>
-    <a href="/blog/">Blog Garapan</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+<div id="preloader" aria-hidden="true">
+  <div class="name">Szando<span>R</span></div>
+  <div id="pre-bar"><div id="pre-fill"></div></div>
+  <div id="pre-count">0%</div>
+</div>
+<div id="cursor"></div>
+
+<nav id="nav" aria-label="Main">
+  <a class="avatar" href="#home" aria-label="SzandoR home">S</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#work">Work</a>
+    <a href="#content">Content</a><a href="#contact">Contact</a>
+  </div>
+  <button class="lang" id="langBtn" type="button">EN</button>
+</nav>
 
 <main>
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-text">
-    <span class="eyebrow">Web3 · Community · Growth</span>
-    <h1>SZANDOR</h1>
-    <p class="role">Web3 Community Builder &amp; <em>Digital Growth Strategist</em></p>
-    <p class="quote">Building communities, growing ecosystems, and exploring the future of Web3 through research, creativity, and technology.</p>
-    <p class="tagline">Building Beyond The Digital Frontier</p>
-    <div class="btns">
-      <a class="btn primary" href="#portfolio">Explore My Work →</a>
-      <a class="btn glass" href="#contact">Contact Me</a>
-      <a class="btn glass" href="https://github.com/Permana61/Portofolio/blob/main/CV-GandaPermanaW.pdf" target="_blank" rel="noopener">⬇ Download CV</a>
-    </div>
-    <div class="socials">
-      <a href="https://x.com/ox90_666" target="_blank" rel="noopener" aria-label="SzandoR on X">𝕏</a>
-      <a href="https://youtube.com/@ox90_666" target="_blank" rel="noopener" aria-label="SzandoR on YouTube">▶</a>
-      <a href="https://instagram.com/clipp_gangg" target="_blank" rel="noopener" aria-label="SzandoR on Instagram">◎</a>
-      <a href="https://facebook.com/szandorr" target="_blank" rel="noopener" aria-label="SzandoR on Facebook">f</a>
-      <a href="https://github.com/Permana61" target="_blank" rel="noopener" aria-label="SzandoR on GitHub">&lt;/&gt;</a>
-      <a href="https://www.linkedin.com/in/ganda-permana-wadi-8a62433a6/" target="_blank" rel="noopener" aria-label="SzandoR on LinkedIn">in</a>
-    </div>
+<!-- ============ HOME ============ -->
+<section id="home"><div class="wrap">
+  <div class="hero-meta rv">
+    <span class="eyebrow">Sumedang, Indonesia · WIB (UTC+7)</span>
+    <span class="eyebrow" data-id="Portofolio terpilih 2022 — sekarang" data-en="Selected work 2022 — present">Portofolio terpilih 2022 — sekarang</span>
   </div>
-  <div class="hero-visual">
-    <div class="photo-wrap">
-      <div class="halo" aria-hidden="true"></div>
-      <img src="profile.jpg" alt="SzandoR visual identity artwork" width="640" height="640">
-    </div>
+  <p class="eyebrow rv" data-id="Halo, gw" data-en="Hey, I'm">Halo, gw</p>
+  <h1 class="rv d1">Szando<em class="accent">R</em><br>
+    <span data-id="bangun" data-en="building">bangun</span>
+    <em class="accent" data-id="komunitas" data-en="communities">komunitas</em><br>
+    <span data-id="yang hidup." data-en="that stay alive.">yang hidup.</span></h1>
+  <p class="hero-role rv d2"
+     data-id="Web3 Community Manager & Social Media Growth specialist. Gw ngerawat komunitas X dan Telegram, bikin campaign yang bikin orang balik lagi — bukan cuma rame sesaat."
+     data-en="Web3 Community Manager & Social Media Growth specialist. I run X and Telegram communities and build campaigns that keep people coming back — not just one-day hype.">
+     Web3 Community Manager &amp; Social Media Growth specialist. Gw ngerawat komunitas X dan Telegram, bikin campaign yang bikin orang balik lagi — bukan cuma rame sesaat.</p>
+  <div class="stats rv d3">
+    <div class="stat"><b>+50<i>%</i></b><span data-id="Engagement X / Telegram" data-en="X / Telegram engagement">Engagement X / Telegram</span></div>
+    <div class="stat"><b>+35<i>%</i></b><span data-id="Follower & partisipasi" data-en="Followers & participation">Follower &amp; partisipasi</span></div>
+    <div class="stat"><b>2022<i>→</i></b><span data-id="Di Web3 sejak" data-en="In Web3 since">Di Web3 sejak</span></div>
   </div>
-</section>
+  <div class="hero-foot rv d3">
+    <span class="scroll-cue" data-id="Scroll buat explore" data-en="Scroll to explore">Scroll buat explore</span>
+    <a class="handle" href="https://x.com/ox90_666" target="_blank" rel="noopener">@ox90_666 ↗</a>
+  </div>
+</div></section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="head reveal">
-    <span class="eyebrow">About Me</span>
-    <h2 class="title">Community first, <span>growth always</span></h2>
-  </div>
-  <div class="about-grid">
-    <div class="reveal">
-      <p>I'm <b>Ganda Permana Wadi</b>, known online as <b>SzandoR</b> — a Web3 community manager and social media growth specialist based in <b>Sumedang, West Java, Indonesia</b>. I help Web3 projects turn quiet channels into active communities through growth campaigns, AMAs, moderation, KOL collaboration, events, contests, and metric-driven content.</p>
-      <p>Beyond client work, I research <b>airdrop and testnet ecosystems</b> daily, publish Indonesian crypto, IHSG and global economy news, and create <b>SzandoR Animation</b> — short-form animated content produced with automation and AI tools across YouTube, Instagram, and Facebook.</p>
-      <p>My edge is consistency: showing up every day, in the local language, with content a real audience actually reads, shares, and acts on.</p>
-      <div class="focus" aria-label="Areas of focus">
-        <span class="chip">Web3 Ecosystem</span>
-        <span class="chip">Community Management</span>
-        <span class="chip">Airdrop &amp; Testnet Research</span>
-        <span class="chip">Social Media Growth</span>
-        <span class="chip">Digital Content Creation</span>
-        <span class="chip">Automation &amp; AI Tools</span>
-      </div>
+<!-- ============ 01 ABOUT ============ -->
+<section id="about"><div class="wrap">
+  <div class="split">
+    <div class="rv">
+      <span class="num">01</span>
+      <h2><span data-id="Benang merahnya:" data-en="The thread:">Benang merahnya:</span><br>
+        <em class="accent" data-id="orang" data-en="people">orang</em>
+        <span data-id="dulu," data-en="first,">dulu,</span><br>
+        <span data-id="angka ngikutin." data-en="numbers follow.">angka ngikutin.</span></h2>
     </div>
-    <div class="stats reveal">
-      <div class="stat"><b>+50%</b><span>X &amp; Telegram engagement growth</span></div>
-      <div class="stat"><b>+35%</b><span>Follower &amp; participation growth</span></div>
-      <div class="stat wide"><b>46+</b><span>Animation episodes published across YouTube, Instagram &amp; Facebook</span></div>
-    </div>
+    <p class="lead rv d1"
+       data-id="Dari startup Web3 sampai freelance remote, kerjaan gw selalu sama: bikin komunitas yang ngerasa punya rumah. Moderasi yang adil, event yang ditunggu, konten yang ngajak ngobrol — growth datang sendiri kalau orang betah."
+       data-en="From a Web3 startup to remote freelance work, my job has always been the same: build communities that feel like home. Fair moderation, events people look forward to, content that starts conversations — growth follows when people stay.">
+       Dari startup Web3 sampai freelance remote, kerjaan gw selalu sama: bikin komunitas yang ngerasa punya rumah. Moderasi yang adil, event yang ditunggu, konten yang ngajak ngobrol — growth datang sendiri kalau orang betah.</p>
   </div>
-</section>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="head center reveal">
-    <span class="eyebrow">What I Do</span>
-    <h2 class="title">My <span>Services</span></h2>
-    <p class="sub">End-to-end community and growth support for Web3 projects that want real users, not just numbers.</p>
+  <div class="exp rv">
+    <div class="exp-row open">
+      <button class="exp-head" type="button">
+        <span class="exp-ava bg-blush">S</span>
+        <h3 data-id="Community Manager — Freelance / Remote" data-en="Community Manager — Freelance / Remote">Community Manager — Freelance / Remote</h3>
+        <span class="when">2023 — <span data-id="sekarang" data-en="present">sekarang</span></span><span class="chev">⌄</span>
+      </button>
+      <div class="exp-body"><div class="exp-body-in">
+        <span data-id="Ngerawat komunitas Web3 lintas platform: ritme konten harian, AMA & event komunitas, sistem moderasi, dan campaign growth. Engagement X/Telegram naik +50%, follower dan partisipasi +35%."
+              data-en="Running Web3 communities across platforms: daily content rhythm, AMAs & community events, moderation systems, and growth campaigns. X/Telegram engagement up +50%, followers and participation +35%.">
+              Ngerawat komunitas Web3 lintas platform: ritme konten harian, AMA &amp; event komunitas, sistem moderasi, dan campaign growth. Engagement X/Telegram naik +50%, follower dan partisipasi +35%.</span>
+        <div class="tags"><span class="tag">Community Ops</span><span class="tag">Events</span><span class="tag">Moderation</span><span class="tag">Growth</span></div>
+      </div></div>
+    </div>
+    <div class="exp-row">
+      <button class="exp-head" type="button">
+        <span class="exp-ava bg-blue">W3</span>
+        <h3 data-id="Social Media & Community Specialist — Startup Web3" data-en="Social Media & Community Specialist — Web3 Startup">Social Media &amp; Community Specialist — Startup Web3</h3>
+        <span class="when">2022 — 2024</span><span class="chev">⌄</span>
+      </button>
+      <div class="exp-body"><div class="exp-body-in">
+        <span data-id="Pegangan sosmed dan komunitas dari nol: kalender konten, campaign peluncuran, dan jembatan antara tim produk sama user. Di sini gw belajar kalau komunitas yang dengerin itu komunitas yang bertahan."
+              data-en="Owned social media and community from scratch: content calendar, launch campaigns, and the bridge between product team and users. This is where I learned that a community that listens is a community that lasts.">
+              Pegangan sosmed dan komunitas dari nol: kalender konten, campaign peluncuran, dan jembatan antara tim produk sama user. Di sini gw belajar kalau komunitas yang dengerin itu komunitas yang bertahan.</span>
+        <div class="tags"><span class="tag">Social Media</span><span class="tag">Campaigns</span><span class="tag">Content</span></div>
+      </div></div>
+    </div>
+    <div class="exp-row">
+      <button class="exp-head" type="button">
+        <span class="exp-ava bg-yellow">M</span>
+        <h3>Marketing Manager &amp; Specialist</h3>
+        <span class="when">2022 —</span><span class="chev">⌄</span>
+      </button>
+      <div class="exp-body"><div class="exp-body-in">
+        <span data-id="Strategi marketing yang nyambung sama komunitas, bukan jalan sendiri-sendiri: positioning, funnel konten, dan ukur hasilnya pakai angka yang jujur."
+              data-en="Marketing strategy connected to community, not running in silos: positioning, content funnels, and measuring results with honest numbers.">
+              Strategi marketing yang nyambung sama komunitas, bukan jalan sendiri-sendiri: positioning, funnel konten, dan ukur hasilnya pakai angka yang jujur.</span>
+        <div class="tags"><span class="tag">Strategy</span><span class="tag">Funnels</span><span class="tag">Analytics</span></div>
+      </div></div>
+    </div>
+    <div class="exp-row">
+      <button class="exp-head" type="button">
+        <span class="exp-ava bg-mint">TKJ</span>
+        <h3 data-id="SMKN 8 Garut — Teknik Komputer & Jaringan" data-en="SMKN 8 Garut — Computer & Network Engineering">SMKN 8 Garut — Teknik Komputer &amp; Jaringan</h3>
+        <span class="when">2021 — 2024</span><span class="chev">⌄</span>
+      </button>
+      <div class="exp-body"><div class="exp-body-in">
+        <span data-id="Fondasi teknis gw: jaringan, sistem, dan kebiasaan ngoprek sampai beres. Makanya gw betah di persimpangan komunitas dan teknologi."
+              data-en="My technical foundation: networks, systems, and the habit of tinkering until it works. That's why I'm at home where community meets technology.">
+              Fondasi teknis gw: jaringan, sistem, dan kebiasaan ngoprek sampai beres. Makanya gw betah di persimpangan komunitas dan teknologi.</span>
+        <div class="tags"><span class="tag">Networking</span><span class="tag">Systems</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="rv" style="margin-top:12vh">
+    <span class="num">01.5</span>
+    <h2 style="font-size:clamp(34px,5vw,60px)"><span data-id="Isi" data-en="Inside the">Isi</span> <em class="accent">toolkit</em><span data-id=" gw" data-en=""> gw</span></h2>
+  </div>
+  <div class="fan rv" aria-label="Toolkit">
+    <div class="fan-card bg-blue"><span class="ico">💬</span><div><h3>X &amp; Telegram</h3><p data-id="Rumah utama komunitas yang gw rawat tiap hari." data-en="The main homes of the communities I run daily.">Rumah utama komunitas yang gw rawat tiap hari.</p></div></div>
+    <div class="fan-card bg-mint"><span class="ico">🛡️</span><div><h3 data-id="Moderasi" data-en="Moderation">Moderasi</h3><p data-id="Aturan jelas, ditegakkan adil, tanpa drama." data-en="Clear rules, enforced fairly, no drama.">Aturan jelas, ditegakkan adil, tanpa drama.</p></div></div>
+    <div class="fan-card bg-blush"><span class="ico">🎙️</span><div><h3>Events &amp; AMA</h3><p data-id="Sesi yang ditunggu, bukan yang dilewati." data-en="Sessions people wait for, not skip.">Sesi yang ditunggu, bukan yang dilewati.</p></div></div>
+    <div class="fan-card bg-yellow"><span class="ico">📈</span><div><h3>Growth</h3><p data-id="Campaign terukur: +50% engagement, +35% follower." data-en="Measured campaigns: +50% engagement, +35% followers.">Campaign terukur: +50% engagement, +35% follower.</p></div></div>
+    <div class="fan-card bg-lav"><span class="ico">🐍</span><div><h3>Python</h3><p data-id="Bot & otomasi kecil buat kerja komunitas." data-en="Bots & small automation for community work.">Bot &amp; otomasi kecil buat kerja komunitas.</p></div></div>
+  </div>
+</div></section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- ============ 02 PROJECTS ============ -->
+<section id="projects"><div class="wrap">
+  <div class="split">
+    <div class="rv"><span class="num">02</span>
+      <h2><span data-id="Hal yang gw" data-en="Things I've">Hal yang gw</span><br><em class="accent" data-id="bangun" data-en="built">bangun</em><span data-id=" sendiri." data-en="."> sendiri.</span></h2></div>
+    <p class="lead rv d1"
+       data-id="Bukan cuma ngomongin komunitas — gw juga bikin alatnya. Proyek kecil yang lahir dari kebutuhan nyata di lapangan."
+       data-en="Not just talking about communities — I build the tools too. Small projects born from real needs in the field.">
+       Bukan cuma ngomongin komunitas — gw juga bikin alatnya. Proyek kecil yang lahir dari kebutuhan nyata di lapangan.</p>
   </div>
   <div class="grid">
-    <article class="card reveal"><div class="ico" aria-hidden="true">👥</div><h3>Web3 Community Management</h3><p>Daily community operations across Telegram, Discord, and X — moderation, engagement rituals, AMAs, and member support that keeps people coming back.</p></article>
-    <article class="card reveal"><div class="ico" aria-hidden="true">📱</div><h3>Social Media Management</h3><p>Consistent, on-brand posting calendars and community replies that keep your project's voice active every single day.</p></article>
-    <article class="card reveal"><div class="ico" aria-hidden="true">📈</div><h3>Community Growth Strategy</h3><p>Growth campaigns, events, contests, and KOL collaboration backed by metric analysis — the approach behind +50% engagement and +35% follower growth.</p></article>
-    <article class="card reveal"><div class="ico" aria-hidden="true">🔍</div><h3>Airdrop &amp; Testnet Research</h3><p>Early-stage ecosystem research: tracking testnets, quests, and incentive programs to understand where users actually come from.</p></article>
-    <article class="card reveal"><div class="ico" aria-hidden="true">🎬</div><h3>Content Creation</h3><p>Short-form animation, crypto news curation, and educational content in Indonesian and English, built for retention and sharing.</p></article>
-    <article class="card reveal"><div class="ico" aria-hidden="true">🎯</div><h3>Digital Marketing</h3><p>Campaign planning and execution for Web3 launches — from audience research to distribution across the channels that matter.</p></article>
+    <article class="card bg-blue tilt-l rv">
+      <div class="visual">Crypto Analysis<br><em class="accent">Telegram Bot</em></div>
+      <div>
+        <h3>Python · CoinGecko API</h3>
+        <p data-id="Bot Telegram buat analisis crypto cepat: harga, tren, dan ringkasan pasar langsung di chat — tanpa harus buka sepuluh tab."
+           data-en="A Telegram bot for quick crypto analysis: prices, trends, and market summaries right in chat — no ten tabs required.">
+           Bot Telegram buat analisis crypto cepat: harga, tren, dan ringkasan pasar langsung di chat — tanpa harus buka sepuluh tab.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Telegram</span><span class="tag">CoinGecko</span></div>
+        <p style="margin-top:20px"><a class="arrow-link" href="https://github.com/Permana61" target="_blank" rel="noopener">GitHub <i>↗</i></a></p>
+      </div>
+    </article>
+    <article class="card bg-yellow tilt-r rv d1">
+      <div class="visual"><span data-id="Blog" data-en="Garapan">Blog</span> <em class="accent">Garapan</em></div>
+      <div>
+        <h3 data-id="Catatan testnet & airdrop" data-en="Testnet & airdrop notes">Catatan testnet &amp; airdrop</h3>
+        <p data-id="Tulisan jujur soal garapan yang gw jalanin sendiri: testnet, waitlist, dan poin — tanpa janji profit, tanpa hype kosong."
+           data-en="Honest write-ups of the testnets, waitlists, and points programs I run myself — no profit promises, no empty hype.">
+           Tulisan jujur soal garapan yang gw jalanin sendiri: testnet, waitlist, dan poin — tanpa janji profit, tanpa hype kosong.</p>
+        <div class="tags"><span class="tag">Writing</span><span class="tag">Testnet</span><span class="tag">Research</span></div>
+        <p style="margin-top:20px"><a class="arrow-link" href="https://szandor.loc.cc/blog/" target="_blank" rel="noopener"><span data-id="Baca blognya" data-en="Read the blog">Baca blognya</span> <i>↗</i></a></p>
+      </div>
+    </article>
+    <article class="card bg-mint tilt-r rv">
+      <div class="visual"><span data-id="Sistem" data-en="Community">Sistem</span> <em class="accent" data-id="Komunitas" data-en="Systems">Komunitas</em></div>
+      <div>
+        <h3 data-id="Onboarding & moderasi" data-en="Onboarding & moderation">Onboarding &amp; moderasi</h3>
+        <p data-id="Alur sambutan member baru, aturan main yang jelas, dan ritme event mingguan yang bikin komunitas jalan tanpa harus didorong terus."
+           data-en="New-member welcome flows, clear ground rules, and a weekly event rhythm that keeps a community running without constant pushing.">
+           Alur sambutan member baru, aturan main yang jelas, dan ritme event mingguan yang bikin komunitas jalan tanpa harus didorong terus.</p>
+        <div class="tags"><span class="tag">Ops</span><span class="tag">Playbooks</span></div>
+      </div>
+    </article>
+    <article class="card bg-blush tilt-l rv d1">
+      <div class="visual"><span data-id="Konten" data-en="Content that">Konten</span> <em class="accent" data-id="Ngajak Ngobrol" data-en="Talks Back">Ngajak Ngobrol</em></div>
+      <div>
+        <h3 data-id="Sosmed yang hidup" data-en="Social that lives">Sosmed yang hidup</h3>
+        <p data-id="Postingan yang dirancang buat dibalas, bukan cuma dilihat. Hasilnya terukur: engagement naik, orang balik lagi besoknya."
+           data-en="Posts designed to be replied to, not just seen. The result is measurable: engagement rises, people come back tomorrow.">
+           Postingan yang dirancang buat dibalas, bukan cuma dilihat. Hasilnya terukur: engagement naik, orang balik lagi besoknya.</p>
+        <div class="tags"><span class="tag">X</span><span class="tag">Telegram</span><span class="tag">Content</span></div>
+        <p style="margin-top:20px"><a class="arrow-link" href="https://x.com/ox90_666" target="_blank" rel="noopener">@ox90_666 <i>↗</i></a></p>
+      </div>
+    </article>
   </div>
-</section>
+</div></section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="head center reveal">
-    <span class="eyebrow">Skills &amp; Tools</span>
-    <h2 class="title">What I <span>Work With</span></h2>
-    <p class="sub">A practical toolkit built from daily work in communities, content, and on-chain research.</p>
+<!-- ============ 03 WORK ============ -->
+<section id="work"><div class="wrap">
+  <div class="split">
+    <div class="rv"><span class="num">03</span>
+      <h2><span data-id="Kerja bareng" data-en="Work with">Kerja bareng</span><br><em class="accent" data-id="tim & brand" data-en="teams & brands">tim &amp; brand</em></h2></div>
+    <p class="lead rv d1"
+       data-id="Dari startup sampai freelance: peran gw selalu di titik temu produk dan orang-orangnya. Ini ringkasannya, angka aslinya ada di atas."
+       data-en="From startup to freelance: my role is always where product meets people. Here's the summary — the real numbers are up top.">
+       Dari startup sampai freelance: peran gw selalu di titik temu produk dan orang-orangnya. Ini ringkasannya, angka aslinya ada di atas.</p>
   </div>
   <div class="grid">
-    <article class="card skill-card reveal"><h3>🤝 Community &amp; Marketing</h3><ul>
-      <li>Community Management</li><li>Moderation</li><li>AMA Hosting</li><li>KOL Collaboration</li>
-      <li>Events &amp; Contests</li><li>Growth Campaigns</li><li>Metric Analysis</li></ul></article>
-    <article class="card skill-card reveal"><h3>⛓️ Web3 Research</h3><ul>
-      <li>Airdrop Research</li><li>Testnet Participation</li><li>Ecosystem Tracking</li>
-      <li>Quest &amp; Incentive Analysis</li><li>Early Project Discovery</li></ul></article>
-    <article class="card skill-card reveal"><h3>📣 Social Media Management</h3><ul>
-      <li>X (Twitter)</li><li>Telegram</li><li>Discord</li><li>Facebook</li>
-      <li>Instagram</li><li>YouTube</li><li>Content Calendars</li></ul></article>
-    <article class="card skill-card reveal"><h3>🤖 Automation &amp; AI Tools</h3><ul>
-      <li>Bot Automation</li><li>AI Content Workflows</li><li>Python</li>
-      <li>API Integration</li><li>Telegram Bots</li></ul></article>
-    <article class="card skill-card reveal"><h3>🎨 Content Creation</h3><ul>
-      <li>AI Animation Production</li><li>Short-Form Video</li><li>Crypto News Curation</li>
-      <li>Copywriting</li><li>Indonesian &amp; English Content</li></ul></article>
-    <article class="card skill-card reveal"><h3>🌐 Languages</h3><ul>
-      <li>Bahasa Indonesia — Native</li><li>English — Fluent</li></ul></article>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section id="portfolio">
-  <div class="head center reveal">
-    <span class="eyebrow">Portfolio &amp; Projects</span>
-    <h2 class="title">Selected <span>Work</span></h2>
-    <p class="sub">Real channels and products I build and run every day.</p>
-  </div>
-  <div class="grid">
-    <article class="card project reveal">
-      <div class="thumb t1" aria-hidden="true"><span>🎬</span></div>
-      <div class="body">
-        <p class="meta">Creator · 46+ episodes</p>
-        <h3>SzandoR Animation</h3>
-        <p>Moving chibi 3D animated shorts published four times a day across YouTube Shorts, Instagram Reels, and Facebook Reels — 46+ episodes and counting.</p>
-        <ul class="tech"><li>AI Animation</li><li>Three.js</li><li>Short-Form Video</li></ul>
-        <div class="actions">
-          <a class="btn primary small" href="https://youtube.com/@ox90_666" target="_blank" rel="noopener">▶ Live Demo</a>
-          <a class="btn glass small" href="https://instagram.com/clipp_gangg" target="_blank" rel="noopener">Instagram</a>
-        </div>
-      </div>
+    <article class="card bg-lav tilt-l rv">
+      <div class="visual">+50<em class="accent">%</em></div>
+      <div><h3 data-id="Engagement X / Telegram" data-en="X / Telegram engagement">Engagement X / Telegram</h3>
+      <p data-id="Naik lewat ritme konten konsisten dan format yang ngajak partisipasi, bukan giveaway sesaat."
+         data-en="Grown through consistent content rhythm and participatory formats, not one-off giveaways.">
+         Naik lewat ritme konten konsisten dan format yang ngajak partisipasi, bukan giveaway sesaat.</p></div>
     </article>
-    <article class="card project reveal">
-      <div class="thumb t2" aria-hidden="true"><span>📰</span></div>
-      <div class="body">
-        <p class="meta">Editor &amp; Page Manager · 3 posts/day</p>
-        <h3>Facebook SzandoR</h3>
-        <p>Indonesian-language crypto, IHSG, and global economy news page — sourced, concise updates published three times a day for a local retail audience.</p>
-        <ul class="tech"><li>News Curation</li><li>Facebook</li><li>Indonesian Market</li></ul>
-        <div class="actions">
-          <a class="btn primary small" href="https://facebook.com/szandorr" target="_blank" rel="noopener">▶ Live Demo</a>
-        </div>
-      </div>
-    </article>
-    <article class="card project reveal">
-      <div class="thumb t3" aria-hidden="true"><span>𝕏</span></div>
-      <div class="body">
-        <p class="meta">Researcher &amp; Creator · @ox90_666</p>
-        <h3>@ox90_666 on X</h3>
-        <p>Daily airdrop and testnet research, early-project discovery, and Web3 content — documenting ecosystems from the user's seat, three posts a day.</p>
-        <ul class="tech"><li>Airdrop Research</li><li>Testnets</li><li>X Content</li></ul>
-        <div class="actions">
-          <a class="btn primary small" href="https://x.com/ox90_666" target="_blank" rel="noopener">▶ Live Demo</a>
-        </div>
-      </div>
-    </article>
-    <article class="card project reveal">
-      <div class="thumb t4" aria-hidden="true"><span>🤖</span></div>
-      <div class="body">
-        <p class="meta">Developer</p>
-        <h3>Crypto Analysis Telegram Bot</h3>
-        <p>A Telegram bot for crypto market analysis — prices, RSI, EMA, signals, and charts — built with Python and the CoinGecko API.</p>
-        <ul class="tech"><li>Python</li><li>CoinGecko API</li><li>Telegram Bot</li></ul>
-        <div class="actions">
-          <a class="btn primary small" href="https://github.com/Permana61" target="_blank" rel="noopener">▶ View on GitHub</a>
-        </div>
-      </div>
+    <article class="card bg-mint tilt-r rv d1">
+      <div class="visual">+35<em class="accent">%</em></div>
+      <div><h3 data-id="Follower & partisipasi" data-en="Followers & participation">Follower &amp; partisipasi</h3>
+      <p data-id="Pertumbuhan yang nempel: orang datang karena kontennya, tinggal karena komunitasnya."
+         data-en="Growth that sticks: people arrive for the content, stay for the community.">
+         Pertumbuhan yang nempel: orang datang karena kontennya, tinggal karena komunitasnya.</p></div>
     </article>
   </div>
-</section>
+  <p class="rv" style="margin-top:48px">
+    <a class="arrow-link" href="https://www.linkedin.com/in/ganda-permana-wadi-8a62433a6" target="_blank" rel="noopener">
+      <span data-id="Riwayat lengkap di LinkedIn" data-en="Full history on LinkedIn">Riwayat lengkap di LinkedIn</span> <i>↗</i></a>
+  </p>
+</div></section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="head center reveal">
-    <span class="eyebrow">Experience &amp; Achievements</span>
-    <h2 class="title">My <span>Journey</span></h2>
-  </div>
-  <div class="timeline">
-    <div class="t-item reveal">
-      <p class="when">2023 — Present</p>
-      <h3>Community Manager</h3>
-      <p class="where">Freelance / Remote</p>
-      <p>Growth campaigns, AMAs, moderation, and KOL collaboration for Web3 communities, with a track record of +50% X/Telegram engagement and +35% follower and participation growth.</p>
-    </div>
-    <div class="t-item reveal">
-      <p class="when">2022 — 2024</p>
-      <h3>Social Media &amp; Community Specialist</h3>
-      <p class="where">Web3 Startup</p>
-      <p>Content strategy, events and contests, and metric analysis to grow and retain an early-stage Web3 community.</p>
-    </div>
-    <div class="t-item reveal">
-      <p class="when">Marketing</p>
-      <h3>Marketing Manager &amp; Specialist</h3>
-      <p class="where">Web3 Projects</p>
-      <p>Marketing and community growth for Web3 projects, from research and positioning to campaign execution.</p>
-    </div>
-    <div class="t-item reveal">
-      <p class="when">2021 — 2024</p>
-      <h3>Computer &amp; Network Engineering</h3>
-      <p class="where">SMKN 8 Garut</p>
-      <p>Vocational education in computer and network engineering — the technical foundation behind my automation and tooling work. Languages: Indonesian, fluent English.</p>
+<!-- ============ 04 CONTENT ============ -->
+<section id="content"><div class="wrap">
+  <div class="rv"><span class="num">04</span>
+    <h2><span data-id="Yang gw" data-en="What I">Yang gw</span> <em class="accent" data-id="tulis" data-en="write">tulis</em></h2></div>
+  <div class="content-grid">
+    <article class="featured rv">
+      <div>
+        <span class="eyebrow" style="color:#b8ae9c" data-id="Unggulan · Blog Garapan" data-en="Featured · Garapan Blog">Unggulan · Blog Garapan</span>
+        <div class="visual" style="margin-top:22px"><span data-id="Garapan jujur," data-en="Honest farming,">Garapan jujur,</span><br><em class="accent" data-id="tanpa janji manis." data-en="no sweet promises.">tanpa janji manis.</em></div>
+      </div>
+      <div>
+        <p data-id="Sembilan artikel soal testnet dan waitlist yang gw garap sendiri — lengkap dengan disclaimer: poin itu spekulatif, bukan gaji."
+           data-en="Nine articles on the testnets and waitlists I farm myself — with honest disclaimers: points are speculative, not a salary.">
+           Sembilan artikel soal testnet dan waitlist yang gw garap sendiri — lengkap dengan disclaimer: poin itu spekulatif, bukan gaji.</p>
+        <p style="margin-top:22px"><a class="arrow-link" href="https://szandor.loc.cc/blog/" target="_blank" rel="noopener">szandor.loc.cc/blog <i>↗</i></a></p>
+      </div>
+    </article>
+    <div class="post-list rv d1">
+      <a class="post" href="https://szandor.loc.cc/blog/" target="_blank" rel="noopener">
+        <div><small>Blog</small><h3 data-id="Catatan testnet & waitlist" data-en="Testnet & waitlist notes">Catatan testnet &amp; waitlist</h3></div><span class="go">↗</span></a>
+      <a class="post" href="https://x.com/ox90_666" target="_blank" rel="noopener">
+        <div><small>X · @ox90_666</small><h3 data-id="Postingan & thread harian" data-en="Daily posts & threads">Postingan &amp; thread harian</h3></div><span class="go">↗</span></a>
+      <a class="post" href="https://www.linkedin.com/in/ganda-permana-wadi-8a62433a6" target="_blank" rel="noopener">
+        <div><small>LinkedIn</small><h3 data-id="Tulisan soal komunitas Web3" data-en="Writing on Web3 community">Tulisan soal komunitas Web3</h3></div><span class="go">↗</span></a>
+      <a class="post" href="https://github.com/Permana61" target="_blank" rel="noopener">
+        <div><small>GitHub · Permana61</small><h3 data-id="Kode & eksperimen" data-en="Code & experiments">Kode &amp; eksperimen</h3></div><span class="go">↗</span></a>
     </div>
   </div>
-</section>
+</div></section>
 
-<!-- INSIGHTS -->
-<section id="insights">
-  <div class="head center reveal">
-    <span class="eyebrow">Web3 Insights</span>
-    <h2 class="title">Research &amp; <span>Education</span></h2>
-    <p class="sub">Notes from the field: ecosystem updates, airdrop and testnet research, and Web3 education for Indonesian audiences.</p>
-  </div>
-  <div class="grid">
-    <article class="card insight reveal"><p class="tag">Airdrop Research</p><h3>Early Testnet &amp; Incentive Tracking</h3><p>How I evaluate early-stage testnets and incentive programs before spending time on them.</p><span class="soon">Coming soon</span></article>
-    <article class="card insight reveal"><p class="tag">Community Growth</p><h3>Growing a Web3 Community in Indonesia</h3><p>What actually works when building for one of the world's biggest crypto retail markets.</p><span class="soon">Coming soon</span></article>
-    <article class="card insight reveal"><p class="tag">Ecosystem Updates</p><h3>Crypto &amp; Market Briefings</h3><p>Daily crypto, IHSG, and global economy updates are already live on my Facebook page and X account.</p><span class="soon">Live on Facebook &amp; X</span></article>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-box reveal">
-    <span class="eyebrow">Contact</span>
-    <h2>Let's <span>Work Together</span></h2>
-    <p>Building a Web3 project and need a community that actually shows up? Reach me on any of these channels — I reply fastest on X and Facebook.</p>
-    <div class="contact-links">
-      <a href="https://x.com/ox90_666" target="_blank" rel="noopener">𝕏 @ox90_666</a>
-      <a href="https://facebook.com/szandorr" target="_blank" rel="noopener">👍 Facebook</a>
-      <a href="https://www.linkedin.com/in/ganda-permana-wadi-8a62433a6/" target="_blank" rel="noopener">💼 LinkedIn</a>
-      <a href="https://github.com/Permana61" target="_blank" rel="noopener">💻 GitHub</a>
-      <a href="https://youtube.com/@ox90_666" target="_blank" rel="noopener">▶️ YouTube</a>
-      <a href="https://instagram.com/clipp_gangg" target="_blank" rel="noopener">📸 Instagram</a>
+<!-- ============ 05 CONTACT ============ -->
+<section id="contact"><div class="wrap">
+  <div class="split">
+    <div class="rv"><span class="num">05</span>
+      <h2 class="cta-big"><span data-id="Yuk bangun" data-en="Let's build">Yuk bangun</span><br>
+        <em class="accent" data-id="komunitasmu." data-en="your community.">komunitasmu.</em></h2>
+      <a class="btn" href="https://x.com/ox90_666" target="_blank" rel="noopener">
+        <span data-id="Mulai ngobrol" data-en="Start a conversation">Mulai ngobrol</span> <i>↗</i></a>
     </div>
+    <p class="lead rv d1"
+       data-id="Punya proyek Web3 yang komunitasnya sepi, atau mau growth yang beneran nempel? DM aja — gw balas sendiri, bukan bot."
+       data-en="Got a Web3 project with a quiet community, or want growth that actually sticks? Just DM me — I reply myself, not a bot.">
+       Punya proyek Web3 yang komunitasnya sepi, atau mau growth yang beneran nempel? DM aja — gw balas sendiri, bukan bot.</p>
   </div>
-</section>
+  <div class="contact-rows rv">
+    <a href="https://x.com/ox90_666" target="_blank" rel="noopener"><span>X — @ox90_666</span><small data-id="Paling cepat" data-en="Fastest">Paling cepat</small></a>
+    <a href="https://github.com/Permana61" target="_blank" rel="noopener"><span>GitHub — Permana61</span><small data-id="Kode" data-en="Code">Kode</small></a>
+    <a href="https://www.linkedin.com/in/ganda-permana-wadi-8a62433a6" target="_blank" rel="noopener"><span>LinkedIn</span><small data-id="Profesional" data-en="Professional">Profesional</small></a>
+    <a href="https://szandor.loc.cc/blog/" target="_blank" rel="noopener"><span>Blog Garapan</span><small data-id="Tulisan" data-en="Writing">Tulisan</small></a>
+  </div>
+</div></section>
 </main>
 
 <footer>
-  <span class="flogo">SZANDOR</span>
-  <span>Building Beyond The Digital Frontier</span>
-  <span>© 2026 SzandoR · szandor.loc.cc</span>
+  <span>SzandoR — Sumedang, Indonesia</span>
+  <span>
+    <a href="https://x.com/ox90_666" target="_blank" rel="noopener">X</a>
+    <a href="https://github.com/Permana61" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/ganda-permana-wadi-8a62433a6" target="_blank" rel="noopener">LinkedIn</a>
+  </span>
 </footer>
 
 <script>
-  const nav=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn');
-  menuBtn.addEventListener('click',()=>{
-    const open=nav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded',open);
-  });
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-    nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
-  }));
-
-  const io=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
-  }),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
-
-  const links=[...nav.querySelectorAll('a')];
-  const so=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));
-  }),{rootMargin:'-40% 0px -55% 0px'});
-  document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
-</script>
-<script>
+// Preloader percentage
 (function(){
-  var cv=document.getElementById('btcChart'),ctx=cv.getContext('2d');
-  var priceEl=document.getElementById('btcPrice'),chgEl=document.getElementById('btcChg');
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
-  var data=[],shown=[],target=[],raf=null,phase=0,fails=0;
-  var tagEl=document.getElementById('btcTag'),lastPrice=null,flashTimer=null;
-  var ws=null,wsAlive=false,wsRetry=1000,restTimer=null;
-  function resize(){
-    W=window.innerWidth;H=window.innerHeight;
-    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    if(reduced)draw(0);
-  }
-  window.addEventListener('resize',resize);
-  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-  function setTag(price,chg){
-    if(price){
-      priceEl.textContent=fmt(price);
-      if(lastPrice!==null&&price!==lastPrice){
-        tagEl.classList.remove('flash-up','flash-down');
-        void tagEl.offsetWidth;
-        tagEl.classList.add(price>lastPrice?'flash-up':'flash-down');
-        clearTimeout(flashTimer);
-        flashTimer=setTimeout(function(){tagEl.classList.remove('flash-up','flash-down')},450);
-      }
-      lastPrice=price;
-    }
-    if(chg!==null&&chg!==undefined&&isFinite(chg)){
-      chgEl.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% 24h';
-      chgEl.className='chg '+(chg>=0?'up':'down');
-    }
-  }
-  function draw(t){
-    if(!W||shown.length<2)return;
-    ctx.clearRect(0,0,W,H);
-    var min=Math.min.apply(null,shown),max=Math.max.apply(null,shown);
-    if(max-min<1){max+=1;min-=1}
-    var pad=(max-min)*0.18;min-=pad;max+=pad;
-    var top=H*0.16,bot=H*0.94,n=shown.length;
-    function X(i){return i/(n-1)*W}
-    function Y(v){return bot-(v-min)/(max-min)*(bot-top)}
-    // grid
-    ctx.strokeStyle='rgba(0,229,255,0.06)';ctx.lineWidth=1;
-    for(var g=1;g<5;g++){var gy=top+(bot-top)*g/5;ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke()}
-    // area fill
-    var grad=ctx.createLinearGradient(0,top,0,bot);
-    grad.addColorStop(0,'rgba(0,229,255,0.20)');
-    grad.addColorStop(0.6,'rgba(150,80,255,0.10)');
-    grad.addColorStop(1,'rgba(150,80,255,0)');
-    ctx.beginPath();
-    for(var i=0;i<n;i++){var x=X(i),y=Y(shown[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
-    ctx.lineTo(W,bot);ctx.lineTo(0,bot);ctx.closePath();
-    ctx.fillStyle=grad;ctx.fill();
-    // line with neon gradient + glow
-    var lg=ctx.createLinearGradient(0,0,W,0);
-    lg.addColorStop(0,'rgba(150,80,255,0.85)');
-    lg.addColorStop(1,'rgba(0,229,255,0.95)');
-    ctx.beginPath();
-    for(var j=0;j<n;j++){var x2=X(j),y2=Y(shown[j]);j?ctx.lineTo(x2,y2):ctx.moveTo(x2,y2)}
-    ctx.strokeStyle=lg;ctx.lineWidth=2;ctx.lineJoin='round';ctx.lineCap='round';
-    ctx.shadowColor='rgba(0,229,255,0.8)';ctx.shadowBlur=12;
-    ctx.stroke();ctx.shadowBlur=0;
-    // last point pulse
-    var lx=X(n-1),ly=Y(shown[n-1]);
-    var r=reduced?4:4+Math.sin(t/350)*1.6;
-    ctx.beginPath();ctx.arc(lx-2,ly,Math.max(r,2.5),0,Math.PI*2);
-    ctx.fillStyle='#00e5ff';ctx.shadowColor='#00e5ff';ctx.shadowBlur=16;ctx.fill();ctx.shadowBlur=0;
-  }
-  function tick(t){
-    raf=null;
-    if(document.hidden)return;
-    var moving=false;
-    for(var i=0;i<shown.length;i++){
-      var d=target[i]-shown[i];
-      if(Math.abs(d)>0.01){shown[i]+=d*0.045;moving=true}else shown[i]=target[i];
-    }
-    draw(t||0);
-    if(moving||!reduced)raf=requestAnimationFrame(tick);
-  }
-  function kick(){if(!raf&&!document.hidden)raf=requestAnimationFrame(tick)}
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});
-  function applyData(prices,price,chg){
-    data=prices;target=prices.slice();
-    if(shown.length!==target.length)shown=target.slice();
-    setTag(price,chg);
-    if(reduced)draw(0);else kick();
-  }
-  function fallback(){
-    // CoinGecko simple price as last-resort live point
-    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
-      .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(j){
-        var p=j.bitcoin.usd,c=j.bitcoin.usd_24h_change;
-        if(data.length){var d=data.slice();d.push(p);applyData(d.slice(-120),p,c)}
-        else{
-          var seed=[];for(var i=0;i<120;i++)seed.push(p*(1+Math.sin(i/9)*0.0015+(i-120)*0.000004));
-          seed[119]=p;applyData(seed,p,c);
-        }
-      })
-      .catch(function(){
-        if(!data.length){
-          // static decorative wave so background is never empty
-          var seed=[],base=100000;
-          for(var i=0;i<120;i++)seed.push(base+Math.sin(i/11)*900+Math.sin(i/4.3)*350+i*14);
-          applyData(seed,null,null);priceEl.textContent='live…';
-        }
-      });
-  }
-  function loadFrom(host){
-    var klines=fetch(host+'/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=120')
-      .then(function(r){if(!r.ok)throw 0;return r.json()});
-    var tick24=fetch(host+'/api/v3/ticker/24hr?symbol=BTCUSDT')
-      .then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
-    return Promise.all([klines,tick24]).then(function(res){
-      if(!Array.isArray(res[0]))throw 0;
-      var prices=res[0].map(function(k){return parseFloat(k[4])}).filter(isFinite);
-      if(prices.length<2)throw 0;
-      var last=prices[prices.length-1];
-      var chg=res[1]?parseFloat(res[1].priceChangePercent):null;
-      fails=0;applyData(prices,last,chg);
-    });
-  }
-  function load(){
-    loadFrom('https://data-api.binance.vision')
-      .catch(function(){return loadFrom('https://api.binance.com')})
-      .catch(function(){fails++;fallback()});
-  }
-  function livePrice(price,chg,newCandle){
-    if(!isFinite(price))return;
-    if(target.length){
-      if(newCandle){target.push(price);shown.push(shown[shown.length-1]);target=target.slice(-120);shown=shown.slice(-120);data=target.slice()}
-      else target[target.length-1]=price;
-    }
-    setTag(price,chg);
-    if(reduced)draw(0);else kick();
-  }
-  var WS_HOSTS=['wss://data-stream.binance.vision','wss://stream.binance.com:9443'];
-  var wsHostIdx=0;
-  function connectWS(){
-    if(document.hidden)return;
-    try{ws=new WebSocket(WS_HOSTS[wsHostIdx]+'/stream?streams=btcusdt@miniTicker/btcusdt@kline_1m')}catch(e){scheduleReconnect();return}
-    ws.onopen=function(){wsAlive=true;wsRetry=1000;stopRestPoll()};
-    ws.onmessage=function(ev){
-      try{
-        var m=JSON.parse(ev.data),d=m.data||m;
-        if(d.e==='24hrMiniTicker'){
-          var c=parseFloat(d.c),o=parseFloat(d.o);
-          livePrice(c,o?(c-o)/o*100:null,false);
-        }else if(d.e==='kline'&&d.k){
-          livePrice(parseFloat(d.k.c),null,!!d.k.x);
-        }
-      }catch(e){}
-    };
-    ws.onclose=function(){wsAlive=false;scheduleReconnect()};
-    ws.onerror=function(){try{ws.close()}catch(e){}};
-  }
-  function scheduleReconnect(){
-    startRestPoll();
-    if(document.hidden)return;
-    wsHostIdx=(wsHostIdx+1)%WS_HOSTS.length;
-    setTimeout(connectWS,wsRetry);
-    wsRetry=Math.min(wsRetry*2,30000);
-  }
-  function startRestPoll(){
-    if(restTimer)return;
-    restTimer=setInterval(function(){if(!document.hidden&&!wsAlive)load()},15000);
-  }
-  function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null}}
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden){if(ws){try{ws.close()}catch(e){}wsAlive=false}}
-    else if(!wsAlive){load();connectWS()}
+  var n=0, count=document.getElementById('pre-count'),
+      fill=document.getElementById('pre-fill'),
+      pre=document.getElementById('preloader');
+  var t=setInterval(function(){
+    n=Math.min(100, n + Math.ceil(Math.random()*14));
+    count.textContent=n+'%'; fill.style.width=n+'%';
+    if(n>=100){clearInterval(t); setTimeout(function(){pre.classList.add('done');
+      setTimeout(function(){pre.remove()},900);},220);}
+  },70);
+})();
+
+// Custom cursor
+(function(){
+  var c=document.getElementById('cursor');
+  addEventListener('mousemove',function(e){c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';});
+  document.querySelectorAll('a,button,.card,.fan-card').forEach(function(el){
+    el.addEventListener('mouseenter',function(){c.classList.add('big')});
+    el.addEventListener('mouseleave',function(){c.classList.remove('big')});
   });
-  resize();load();connectWS();
-  startRestPoll();
+})();
+
+// Nav collapse on scroll (expand on hover via CSS)
+(function(){
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){
+    nav.classList.toggle('collapsed', scrollY>240);
+  },{passive:true});
+})();
+
+// Scroll reveal
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+
+// Experience accordion
+document.querySelectorAll('.exp-row').forEach(function(row){
+  var head=row.querySelector('.exp-head'), body=row.querySelector('.exp-body');
+  function sync(){ body.style.maxHeight = row.classList.contains('open') ? body.scrollHeight+'px' : '0'; }
+  head.addEventListener('click',function(){ row.classList.toggle('open'); sync(); });
+  sync();
+});
+
+// Marquee content (duplicated for seamless loop)
+(function(){
+  var words=['Community','Growth','X','Telegram','Events','Moderation','Content','Web3'];
+  var html=words.map(function(w,i){
+    return '<span>'+(i%2? '<i>'+w+'</i>' : w)+' ✦</span>';
+  }).join('');
+  document.getElementById('marquee').innerHTML=html+html;
+})();
+
+// ID / EN toggle
+(function(){
+  var btn=document.getElementById('langBtn'), lang='id';
+  btn.addEventListener('click',function(){
+    lang = lang==='id' ? 'en' : 'id';
+    btn.textContent = lang==='id' ? 'EN' : 'ID';
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-id]').forEach(function(el){
+      el.textContent = el.dataset[lang];
+    });
+    document.querySelectorAll('.exp-row.open .exp-body').forEach(function(b){
+      b.style.maxHeight=b.scrollHeight+'px';
+    });
+  });
 })();
 </script>
 </body>
