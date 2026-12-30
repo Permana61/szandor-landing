@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SzandoR Chat — Tanpa Login</title>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>*{margin:0;box-sizing:border-box;font-family:system-ui}body{background:#0f1420;color:#eef2f8;height:100dvh;display:flex;flex-direction:column}
@@ -40,15 +41,16 @@ localStorage.setItem('szchat-name',name);
 const myId=Math.random().toString(36).slice(2,10);
 document.getElementById('myname').textContent=name;
 const msgs=document.getElementById('msgs'),status=document.getElementById('status');
-function add(who,text,me,sys){
+function add(who,text,me,sys,sid){
   const d=document.createElement('div');
   if(sys){d.className='sys';d.textContent=text}
   else{d.className='msg'+(me?' me':'');
     d.innerHTML='<div class="who"></div><div class="txt"></div><div class="time">'+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'</div>';
     const whoEl=d.querySelector('.who');
     whoEl.textContent=me?'Lu ('+who+')':who+'  💬 chat pribadi';
-    if(!me && window._lastSenderId){const sid=window._lastSenderId,sname=who;
-      whoEl.style.cursor='pointer';whoEl.style.color='#ffc95e';
+    if(!me && sid){const sname=who;
+      whoEl.style.cursor='pointer';whoEl.style.color='#ffc95e';whoEl.style.textDecoration='underline';
+      whoEl.title='Klik buat chat pribadi';
       whoEl.onclick=()=>openDM(sid,sname);}
     d.querySelector('.txt').textContent=text;}
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
@@ -56,8 +58,8 @@ function add(who,text,me,sys){
 // Pesan TIDAK dihapus: riwayat disimpan permanen di HP masing-masing
 const histKey='szchat-hist-'+room;
 let hist=[]; try{hist=JSON.parse(localStorage.getItem(histKey)||'[]')}catch(e){}
-function saveHist(who,text,me){hist.push({who,text,me,t:Date.now()});localStorage.setItem(histKey,JSON.stringify(hist))}
-hist.forEach(h=>add(h.who,h.text,h.me));
+function saveHist(who,text,me,sid){hist.push({who,text,me,sid:sid||null,t:Date.now()});localStorage.setItem(histKey,JSON.stringify(hist))}
+hist.forEach(h=>add(h.who,h.text,h.me,false,h.sid));
 add('','Selamat datang di room #'+room+' — tanpa login, pesan tidak dihapus',false,true);
 const topic='szandor/chat/v1/'+room;
 const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'sz-'+myId,clean:true,connectTimeout:8000});
@@ -79,7 +81,7 @@ client.on('message',(t,payload)=>{
     if(m.id===myId)return;
     if(m.sys)add('',m.text,false,true);
     else if(m.media){window._addMedia(m.name,m.media,m.kind,false)}
-    else{window._lastSenderId=m.id;add(m.name,m.text,false);if(currentTopic===topic)saveHist(m.name,m.text,false)}
+    else{add(m.name,m.text,false,false,m.id);if(currentTopic===topic)saveHist(m.name,m.text,false,m.id)}
   }catch(e){}
 });
 let currentTopic=topic, currentLabel='#'+room;
@@ -98,7 +100,7 @@ function switchTopic(tp,label){
   client.subscribe(tp);
   msgs.innerHTML='';
   const key='szchat-hist-'+tp; let h=[];try{h=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
-  h.forEach(x=>add(x.who,x.text,x.me));
+  h.forEach(x=>add(x.who,x.text,x.me,false,x.sid));
   add('','Lu lagi di '+label+(tp===topic?'':' (chat pribadi)'),false,true);
   renderTabs();
 }
