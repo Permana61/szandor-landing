@@ -7,15 +7,18 @@
 <label>Deskripsi utama (English)</label><textarea id="heroRoleEn" rows="3"></textarea>
 <label>Link Telegram</label><input id="telegram">
 <label>Link X</label><input id="x">
+<label>Google AdSense Publisher ID (ca-pub-...)</label><input id="adsense" placeholder="ca-pub-xxxxxxxxxxxxxxxx">
+<label>Iklan sponsor — teks</label><input id="sponsorText" placeholder="Contoh: Join channel Telegram gw">
+<label>Iklan sponsor — link</label><input id="sponsorLink" placeholder="https://...">
 <button id="save">💾 Simpan & Publish</button><div id="msg"></div>
 <p class="note">Setelah simpan, tunggu ±1 menit lalu refresh web. Mau ganti yang lain (blog, warna, halaman baru)? Bilang Dera aja, gw yang editin.</p></main>
 <script>
 const $=id=>document.getElementById(id),REPO='Permana61/szandor-landing';
 $('tok').value=localStorage.getItem('sz_tok')||'';
-fetch('/config.json?v='+Date.now()).then(r=>r.json()).then(c=>{for(const k of['announcement','heroRoleId','heroRoleEn','telegram','x'])$(k).value=c[k]||''});
+fetch('/config.json?v='+Date.now()).then(r=>r.json()).then(c=>{for(const k of['announcement','heroRoleId','heroRoleEn','telegram','x','adsense','sponsorText','sponsorLink'])$(k).value=c[k]||''});
 $('save').onclick=async()=>{const t=$('tok').value.trim();if(!t){$('msg').textContent='Isi token dulu bree.';return}
 localStorage.setItem('sz_tok',t);$('msg').textContent='Menyimpan…';
-const cfg={};for(const k of['announcement','heroRoleId','heroRoleEn','telegram','x'])cfg[k]=$(k).value.trim();
+const cfg={};for(const k of['announcement','heroRoleId','heroRoleEn','telegram','x','adsense','sponsorText','sponsorLink'])cfg[k]=$(k).value.trim();
 try{const h={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
 const cur=await(await fetch(`https://api.github.com/repos/${REPO}/contents/config.json`,{headers:h})).json();
 const body={message:'Admin update config',content:btoa(unescape(encodeURIComponent(JSON.stringify(cfg,null,2))))};if(cur.sha)body.sha=cur.sha;
