@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>SzandoR Chat — Tanpa Login</title>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<style>*{margin:0;box-sizing:border-box;font-family:system-ui}body{background:#0f1420;color:#eef2f8;height:100dvh;display:flex;flex-direction:column}
+header{padding:14px 16px;background:#171f30;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26324c}
+header b{font-size:18px}header small{color:#8fa3c4;display:block}
+#status{font-size:12px;padding:5px 10px;border-radius:999px;background:#3a2b12;color:#ffc95e}
+#status.on{background:#12351f;color:#5ee38d}
+#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 13px;border-radius:16px;background:#1d2942;line-height:1.45;word-break:break-word}
+.msg.me{align-self:flex-end;background:#ff7a3c;color:#fff}
+.msg .who{font-size:12px;font-weight:800;opacity:.85;margin-bottom:2px}
+.msg .time{font-size:10px;opacity:.65;text-align:right;margin-top:3px}
+.sys{align-self:center;font-size:12px;color:#8fa3c4;background:#171f30;padding:6px 12px;border-radius:999px}
+form{display:flex;gap:8px;padding:12px;background:#171f30;border-top:1px solid #26324c}
+input{flex:1;padding:13px 15px;border-radius:999px;border:1px solid #33456b;background:#0f1420;color:#fff;font-size:16px;outline:none}
+button{background:#ff7a3c;color:#fff;border:0;padding:0 20px;border-radius:999px;font-weight:800;font-size:16px}
+#namebar{padding:8px 16px;font-size:13px;color:#8fa3c4;background:#131b2c;display:flex;justify-content:space-between}
+#namebar button{background:none;color:#ffc95e;padding:0;font-size:13px}</style></head>
+<body>
+<header><div><b>💬 SzandoR Chat</b><small>tanpa login • langsung ngobrol</small></div><span id="status">menyambung…</span></header>
+<div id="namebar"><span>Nama lu: <b id="myname"></b> • Room: <b id="roomname"></b></span><button id="share">🔗 Salin link room</button></div>
+<div id="msgs"></div>
+<form id="f"><input id="inp" placeholder="Tulis pesan…" maxlength="500" autocomplete="off"><button>Kirim</button></form>
+<script>
+const room=(location.hash.slice(1)||'umum').replace(/[^a-zA-Z0-9-_]/g,'').slice(0,30)||'umum';
+document.getElementById('roomname').textContent='#'+room;
+const animals=['Kucing','Panda','Rubah','Burung','Ikan','Kuda','Beruang','Kelinci','Harimau','Koala'];
+let name=localStorage.getItem('szchat-name')||animals[Math.floor(Math.random()*animals.length)]+'-'+Math.floor(100+Math.random()*900);
+localStorage.setItem('szchat-name',name);
+const myId=Math.random().toString(36).slice(2,10);
+document.getElementById('myname').textContent=name;
+const msgs=document.getElementById('msgs'),status=document.getElementById('status');
+function add(who,text,me,sys){
+  const d=document.createElement('div');
+  if(sys){d.className='sys';d.textContent=text}
+  else{d.className='msg'+(me?' me':'');
+    d.innerHTML='<div class="who"></div><div class="txt"></div><div class="time">'+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'</div>';
+    d.querySelector('.who').textContent=me?'Lu ('+who+')':who;
+    d.querySelector('.txt').textContent=text;}
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+add('','Selamat datang di room #'+room+' — tanpa login, langsung chat aja bree',false,true);
+const topic='szandor/chat/v1/'+room;
+const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'sz-'+myId,clean:true,connectTimeout:8000});
+client.on('connect',()=>{status.textContent='● online';status.className='on';client.subscribe(topic);
+  client.publish(topic,JSON.stringify({sys:true,text:name+' gabung 👋'}));});
+client.on('reconnect',()=>{status.textContent='menyambung ulang…';status.className=''});
+client.on('message',(t,payload)=>{
+  try{const m=JSON.parse(payload.toString());
+    if(m.id===myId)return;
+    if(m.sys)add('',m.text,false,true);
+    else add(m.name,m.text,false);
+  }catch(e){}
+});
+let last=0;
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+  const inp=document.getElementById('inp'),text=inp.value.trim();if(!text)return;
+  if(Date.now()-last<700)return;last=Date.now();
+  add(name,text,true);inp.value='';
+  client.publish(topic,JSON.stringify({id:myId,name:name,text:text}));
+};
+document.getElementById('share').onclick=async()=>{
+  const link=location.origin+location.pathname+'#'+room;
+  try{await navigator.clipboard.writeText(link);alert('Link room disalin: '+link)}
+  catch(e){prompt('Salin link room:',link)}
+};
+</script></body></html>
