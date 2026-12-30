@@ -62,7 +62,7 @@ function saveHist(who,text,me,sid){hist.push({who,text,me,sid:sid||null,t:Date.n
 hist.forEach(h=>add(h.who,h.text,h.me,false,h.sid));
 add('','Selamat datang di room #'+room+' — tanpa login, pesan tidak dihapus',false,true);
 const topic='szandor/chat/v1/'+room;
-const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
 let brokerIdx=0;
 const client=mqtt.connect(BROKERS[0],{clientId:'sz-'+myId+'-'+Math.random().toString(36).slice(2,8),clean:true,connectTimeout:6000,reconnectPeriod:3000});
 setInterval(()=>{if(!client.connected){brokerIdx=(brokerIdx+1)%BROKERS.length;
