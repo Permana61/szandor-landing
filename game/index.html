@@ -1,38 +1,61 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Havana Ops — SzandoR</title>
-<style>*{margin:0;box-sizing:border-box}body{background:#07090c;color:#e8e2d4;font-family:system-ui;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none}#hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:14px 16px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.55);text-align:center;padding:24px}h1{font-size:42px;letter-spacing:2px}h1 span{color:#ff7a3c}button{background:#ff7a3c;color:#fff;border:0;padding:16px 34px;border-radius:999px;font-size:19px;font-weight:800}</style></head>
-<body><canvas id="c"></canvas><div id="hud"><div>❤️ <span id="hp">100</span></div><div>🎯 <span id="sc">0</span></div><div>WAVE <span id="wv">1</span></div></div>
-<div id="msg"><h1>HAVANA <span>OPS</span></h1><p>Misi malam di pelabuhan Havana.<br>Tap musuh buat nembak sebelum mereka nembak lu!</p><button id="start">▶ MULAI MISI</button><small>by SzandoR</small></div>
+<style>*{margin:0;box-sizing:border-box}body{background:#07090c;color:#e8e2d4;font-family:system-ui;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none}#hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:14px 16px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.55);text-align:center;padding:24px;z-index:5}h1{font-size:42px;letter-spacing:2px}h1 span{color:#ff7a3c}button{background:#ff7a3c;color:#fff;border:0;padding:16px 34px;border-radius:999px;font-size:19px;font-weight:800}#fire{position:fixed;right:22px;bottom:34px;width:92px;height:92px;border-radius:50%;background:rgba(255,60,40,.85);border:4px solid rgba(255,255,255,.7);color:#fff;font-size:30px;display:none;z-index:4}#reload{position:fixed;left:22px;bottom:44px;padding:14px 18px;border-radius:999px;background:rgba(20,20,20,.7);color:#fff;border:2px solid rgba(255,255,255,.5);font-weight:800;display:none;z-index:4}</style></head>
+<body><canvas id="c"></canvas><div id="hud"><div>❤️ <span id="hp">100</span></div><div>🎯 <span id="sc">0</span></div><div>🔫 <span id="ammo">30</span>/∞</div><div>WAVE <span id="wv">1</span></div></div>
+<button id="fire">🔥</button><button id="reload">↻ RELOAD</button>
+<div id="msg"><h1>HAVANA <span>OPS</span></h1><p>Geser layar buat bidik kayak FPS.<br>Tahan tombol 🔥 buat nembak!</p><button id="start">▶ MULAI MISI</button><small>by SzandoR</small></div>
 <script>
-const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H;function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}rs();addEventListener('resize',rs);
-let play=false,hp,sc,wv,enemies,shots,spawnT,last;
-function bg(){let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a1220');g.addColorStop(.55,'#16233a');g.addColorStop(.56,'#0d1b2e');g.addColorStop(1,'#05080e');x.fillStyle=g;x.fillRect(0,0,W,H);
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,D=devicePixelRatio||1;function rs(){W=cv.width=innerWidth*D;H=cv.height=innerHeight*D}rs();addEventListener('resize',rs);
+let play=false,hp,sc,wv,ammo,enemies,spawnT,last,aim={x:.5,y:.45},recoil=0,flash=0,shake=0,firing=false,fireT=0,hitmark=0,AC;
+function sound(){try{AC=AC||new (AudioContext||webkitAudioContext)();let t=AC.currentTime,b=AC.createBuffer(1,AC.sampleRate*.12,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
+let s=AC.createBufferSource();s.buffer=b;let f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;let g=AC.createGain();g.gain.value=.5;s.connect(f).connect(g).connect(AC.destination);s.start();
+let o=AC.createOscillator(),g2=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.1);g2.gain.setValueAtTime(.4,t);g2.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g2).connect(AC.destination);o.start();o.stop(t+.13)}catch(e){}}
+function bg(){let ox=(aim.x-.5)*W*.06,oy=(aim.y-.45)*H*.04;x.save();x.translate(-ox+(Math.random()-.5)*shake,-oy+(Math.random()-.5)*shake);
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a1220');g.addColorStop(.55,'#1a2a44');g.addColorStop(.56,'#0d1b2e');g.addColorStop(1,'#05080e');x.fillStyle=g;x.fillRect(-W*.1,-H*.1,W*1.2,H*1.2);
 x.fillStyle='#f5e6bd';x.beginPath();x.arc(W*.82,H*.14,W*.045,0,7);x.fill();
-for(let i=0;i<60;i++){x.fillStyle='rgba(255,255,255,'+(.3+((i*37)%70)/100)+')';x.fillRect((i*173)%W,(i*97)%(H*.4),2,2)}
-// skyline
-x.fillStyle='#0b0f16';for(let i=0;i<14;i++){let bw=W/13,bh=H*(.12+((i*53)%20)/100);x.fillRect(i*bw,H*.56-bh,bw-4,bh);
-x.fillStyle='#ffca7a';for(let j=0;j<6;j++)if((i+j)%2)x.fillRect(i*bw+8+j*10,H*.56-bh+14+j*16,4,5);x.fillStyle='#0b0f16'}
-// water reflection
+x.fillStyle='#0b0f16';for(let i=0;i<16;i++){let bw=W/13,bh=H*(.12+((i*53)%20)/100);x.fillRect(i*bw-W*.08,H*.56-bh,bw-4,bh);x.fillStyle='#ffca7a';for(let j=0;j<6;j++)if((i+j)%2)x.fillRect(i*bw-W*.08+8+j*10,H*.56-bh+14+j*16,4,5);x.fillStyle='#0b0f16'}
 x.strokeStyle='rgba(255,180,90,.35)';for(let i=0;i<30;i++){let y=H*.6+i*H*.012;x.beginPath();x.moveTo((i*211)%W,y);x.lineTo((i*211)%W+W*.08,y);x.stroke()}
-// gun silhouette
-x.fillStyle='#050607';x.beginPath();x.moveTo(W*.38,H);x.lineTo(W*.47,H*.78);x.lineTo(W*.53,H*.78);x.lineTo(W*.62,H);x.fill();
-x.fillRect(W*.485,H*.68,W*.03,H*.14);x.beginPath();x.arc(W*.5,H*.68,W*.035,0,7);x.strokeStyle='#050607';x.lineWidth=W*.012;x.stroke()}
-function enemy(){let s=(34+Math.random()*30)*devicePixelRatio;enemies.push({x:Math.random()*(W-s*2)+s,y:H*.3+Math.random()*H*.38,s:s,hp:wv>2?2:1,t:0,shoot:1400+Math.random()*1600})}
-function drawE(e){x.save();x.translate(e.x,e.y);let s=e.s;
-x.fillStyle='#1c2418';x.beginPath();x.arc(0,-s*.7,s*.42,0,7);x.fill(); // head
-x.fillStyle='#2c3a22';x.fillRect(-s*.55,-s*.35,s*1.1,s*1.15); // body
-x.fillStyle='#111';x.fillRect(s*.2,-s*.1,s*1.1,s*.18); // rifle
-x.fillStyle='#ff3b30';x.beginPath();x.arc(-s*.15,-s*.75,s*.07,0,7);x.arc(s*.15,-s*.75,s*.07,0,7);x.fill();
-if(e.t>e.shoot-350){x.fillStyle='rgba(255,60,40,.9)';x.beginPath();x.arc(s*1.35,0,s*.16,0,7);x.fill()}
 x.restore()}
+function gun(){let gx=W*.5+(aim.x-.5)*W*.25,gy=H+recoil*H*.02,bob=Math.sin(performance.now()/300)*H*.004;x.save();x.translate(gx,gy+bob);x.rotate((aim.x-.5)*.25);
+// soldier hands + rifle viewmodel
+x.fillStyle='#15181c';x.beginPath();x.moveTo(-W*.16,0);x.lineTo(-W*.03,-H*.3);x.lineTo(W*.05,-H*.3);x.lineTo(W*.2,0);x.fill(); // body/armor
+x.fillStyle='#232a30';x.fillRect(-W*.018,-H*.52,W*.036,H*.3); // barrel
+x.fillStyle='#0c0e10';x.fillRect(-W*.045,-H*.34,W*.09,H*.16); // receiver
+x.fillStyle='#2e3a2a';x.beginPath();x.arc(-W*.07,-H*.2,W*.045,0,7);x.arc(W*.075,-H*.26,W*.04,0,7);x.fill(); // gloves
+x.strokeStyle='#0c0e10';x.lineWidth=W*.014;x.beginPath();x.arc(0,-H*.47,W*.04,0,7);x.stroke(); // sight ring
+x.fillStyle='#ff3b30';x.beginPath();x.arc(0,-H*.47,3*D,0,7);x.fill();
+if(flash>0){x.fillStyle='rgba(255,190,60,.95)';x.beginPath();let fy=-H*.56;x.moveTo(0,fy-H*.07);x.lineTo(W*.035,fy);x.lineTo(0,fy+H*.02);x.lineTo(-W*.035,fy);x.fill();x.fillStyle='rgba(255,240,180,.9)';x.beginPath();x.arc(0,fy,W*.02,0,7);x.fill()}
+x.restore();
+// crosshair at aim
+let cx=aim.x*W,cy=aim.y*H;x.strokeStyle=hitmark>0?'#ff3b30':'rgba(255,255,255,.95)';x.lineWidth=2.5*D;let r=18*D,gap=7*D;
+x.beginPath();x.moveTo(cx-r,cy);x.lineTo(cx-gap,cy);x.moveTo(cx+gap,cy);x.lineTo(cx+r,cy);x.moveTo(cx,cy-r);x.lineTo(cx,cy-gap);x.moveTo(cx,cy+gap);x.lineTo(cx,cy+r);x.stroke();
+x.beginPath();x.arc(cx,cy,2.5*D,0,7);x.fillStyle='#ff3b30';x.fill()}
+function enemy(){enemies.push({x:.12+Math.random()*.76,y:.32+Math.random()*.34,z:.35,hp:wv>2?2:1,t:0,shoot:1500+Math.random()*1500,ph:Math.random()*7})}
+function drawE(e){let px=e.x*W-(aim.x-.5)*W*.06,py=e.y*H,s=H*.09*e.z*2.2;x.save();x.translate(px,py+Math.sin(performance.now()/220+e.ph)*s*.04);
+x.fillStyle='rgba(0,0,0,.4)';x.beginPath();x.ellipse(0,s*1.05,s*.7,s*.16,0,0,7);x.fill();
+x.fillStyle='#3a2e22';x.beginPath();x.arc(0,-s*.72,s*.4,0,7);x.fill();
+x.fillStyle='#22291c';x.beginPath();x.arc(0,-s*.88,s*.44,Math.PI,0);x.fill();x.fillRect(-s*.44,-s*.9,s*.88,s*.12); // helmet
+x.fillStyle='#2c3a22';x.fillRect(-s*.55,-s*.35,s*1.1,s*1.25);
+x.fillStyle='#1a2015';x.fillRect(-s*.4,-s*.25,s*.8,s*.6); // vest
+x.fillStyle='#111';x.save();x.rotate(.25);x.fillRect(s*.1,-s*.15,s*1.15,s*.17);x.restore();
+x.fillStyle='#ff3b30';x.beginPath();x.arc(-s*.14,-s*.72,s*.06,0,7);x.arc(s*.14,-s*.72,s*.06,0,7);x.fill();
+if(e.t>e.shoot-350){x.fillStyle='rgba(255,80,40,.95)';x.beginPath();x.arc(s*1.25,s*.05,s*.17,0,7);x.fill()}
+x.restore()}
+function shoot(){if(ammo<=0){reload();return}ammo--;document.getElementById('ammo').textContent=ammo;recoil=1;flash=1;shake=6*D;sound();
+let cx=aim.x,cy=aim.y;for(let i=enemies.length-1;i>=0;i--){let e=enemies[i],s=.09*e.z*2.2*(H/W);if(Math.abs(cx-e.x)<.055*e.z*2&&cy>e.y-.14*e.z&&cy<e.y+.1*e.z){hitmark=1;e.hp--;if(e.hp<=0){enemies.splice(i,1);sc++;document.getElementById('sc').textContent=sc;if(sc%10==0){wv++;document.getElementById('wv').textContent=wv}}break}}}
+function reload(){if(ammo==30)return;ammo=30;document.getElementById('ammo').textContent=ammo}
 function loop(ts){let dt=Math.min(50,ts-(last||ts));last=ts;bg();
-if(play){spawnT-=dt;if(spawnT<0&&enemies.length<3+wv){enemy();spawnT=Math.max(500,1500-wv*130)}
-enemies.forEach(e=>{e.t+=dt;e.x+=Math.sin(ts/700+e.y)*.6;if(e.t>e.shoot){e.t=0;hp-=8;document.getElementById('hp').textContent=Math.max(0,hp);x.fillStyle='rgba(255,0,0,.25)';x.fillRect(0,0,W,H);if(hp<=0)over()}});
-enemies.forEach(drawE);
-shots=shots.filter(s=>ts-s.t<90);shots.forEach(s=>{x.strokeStyle='#ffd27a';x.lineWidth=3;x.beginPath();x.moveTo(W*.5,H*.7);x.lineTo(s.x,s.y);x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,14,0,7);x.fill()});
-if(sc>0&&sc%10==0&&wv<sc/10+1){wv=sc/10+1;document.getElementById('wv').textContent=wv}}
-requestAnimationFrame(loop)}requestAnimationFrame(loop);
-function over(){play=false;document.getElementById('msg').style.display='flex';document.querySelector('#msg h1').innerHTML='MISI <span>GAGAL</span>';document.querySelector('#msg p').textContent='Skor lu: '+sc+' • Wave '+wv;document.getElementById('start').textContent='↻ MAIN LAGI'}
-document.getElementById('start').onclick=()=>{hp=100;sc=0;wv=1;enemies=[];shots=[];spawnT=0;play=true;document.getElementById('hp').textContent=hp;document.getElementById('sc').textContent=sc;document.getElementById('wv').textContent=wv;document.getElementById('msg').style.display='none'};
-cv.addEventListener('pointerdown',e=>{if(!play)return;let px=e.clientX*devicePixelRatio,py=e.clientY*devicePixelRatio;shots.push({x:px,y:py,t:performance.now()});
-for(let i=enemies.length-1;i>=0;i--){let en=enemies[i];if(Math.abs(px-en.x)<en.s&&py>en.y-en.s*1.3&&py<en.y+en.s){en.hp--;if(en.hp<=0){enemies.splice(i,1);sc++;document.getElementById('sc').textContent=sc}break}}});
+if(play){spawnT-=dt;if(spawnT<0&&enemies.length<3+wv){enemy();spawnT=Math.max(550,1500-wv*130)}
+enemies.forEach(e=>{e.t+=dt;e.z=Math.min(1,e.z+dt/9000);e.x+=Math.sin(ts/800+e.ph)*.0006;if(e.t>e.shoot){e.t=0;hp-=8;shake=14*D;document.getElementById('hp').textContent=Math.max(0,hp);x.fillStyle='rgba(255,0,0,.22)';x.fillRect(0,0,W,H);if(hp<=0)over()}});
+enemies.sort((a,b)=>a.z-b.z).forEach(drawE);
+fireT-=dt;if(firing&&fireT<=0){shoot();fireT=130}}
+recoil*=.82;flash=Math.max(0,flash-dt/45);shake*=.85;hitmark=Math.max(0,hitmark-dt/120);
+gun();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function over(){play=false;firing=false;document.getElementById('fire').style.display='none';document.getElementById('reload').style.display='none';document.getElementById('msg').style.display='flex';document.querySelector('#msg h1').innerHTML='MISI <span>GAGAL</span>';document.querySelector('#msg p').textContent='Skor lu: '+sc+' • Wave '+wv;document.getElementById('start').textContent='↻ MAIN LAGI'}
+document.getElementById('start').onclick=()=>{hp=100;sc=0;wv=1;ammo=30;enemies=[];spawnT=0;play=true;['hp','sc','wv','ammo'].forEach((k,i)=>document.getElementById(k).textContent=[hp,sc,wv,ammo][i]);document.getElementById('msg').style.display='none';document.getElementById('fire').style.display='block';document.getElementById('reload').style.display='block'};
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ax:aim.x,ay:aim.y}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;aim.x=Math.min(.95,Math.max(.05,drag.ax+(e.clientX-drag.x)/innerWidth*1.4));aim.y=Math.min(.85,Math.max(.12,drag.ay+(e.clientY-drag.y)/innerHeight*1.2))});
+addEventListener('pointerup',()=>drag=null);
+const fb=document.getElementById('fire');fb.addEventListener('pointerdown',e=>{e.preventDefault();firing=true});fb.addEventListener('pointerup',()=>firing=false);fb.addEventListener('pointerleave',()=>firing=false);
+document.getElementById('reload').onclick=reload;
 </script></body></html>
