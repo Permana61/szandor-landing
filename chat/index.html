@@ -81,13 +81,34 @@ client.on('message',(t,payload)=>{
     if(m.id===myId)return;
     if(m.sys)add('',m.text,false,true);
     else if(m.media){window._addMedia(m.name,m.media,m.kind,false)}
-    else{add(m.name,m.text,false,false,m.id);if(currentTopic===topic)saveHist(m.name,m.text,false,m.id)}
+    else{add((m.avatar||'')+' '+m.name,m.text,false,false,m.id);if(currentTopic===topic)saveHist(m.name,m.text,false,m.id)}
   }catch(e){}
 });
 let currentTopic=topic, currentLabel='#'+room;
 const tabsEl=document.getElementById('tabs');
 function renderTabs(dms){
   tabsEl.innerHTML='';
+  const prof=document.createElement('div');
+  prof.style.cssText='background:#171f30;border:1px solid #26324c;border-radius:14px;padding:12px';
+  prof.innerHTML='<div style="font-weight:800;margin-bottom:8px">👤 Profil lu: <span id="profname"></span></div>';
+  const avRow=document.createElement('div');avRow.style.cssText='font-size:30px;line-height:1.6';
+  ['🦊','🐼','🐰','🦁','🐸','🐙','🦉','🐺','🤖','👽','🧙','🦸','🥷','👑','🔥','⭐'].forEach(av=>{
+    const sp=document.createElement('span');sp.textContent=av;sp.style.cursor='pointer';
+    sp.style.outline=(localStorage.getItem('szchat-avatar')===av?'2px solid #ff7a3c':'none');
+    sp.style.borderRadius='8px';
+    sp.onclick=()=>{localStorage.setItem('szchat-avatar',av);renderTabs()};
+    avRow.appendChild(sp)});
+  prof.appendChild(avRow);
+  const nameBtn=document.createElement('button');
+  nameBtn.textContent='✏️ Ganti nama';
+  nameBtn.style.cssText='margin-top:8px;padding:8px 14px;border-radius:999px;background:#1d2942;color:#fff;border:1px solid #33456b;font-weight:700';
+  nameBtn.onclick=()=>{const n=prompt('Nama baru lu:',name);
+    if(n&&n.trim()){name=n.trim().slice(0,24);localStorage.setItem('szchat-name',name);renderTabs()}};
+  prof.appendChild(nameBtn);
+  tabsEl.appendChild(prof);
+  prof.querySelector('#profname').textContent=(localStorage.getItem('szchat-avatar')||'🦊')+' '+name;
+  const lbl=document.createElement('div');lbl.textContent='💬 Chat';lbl.style.cssText='font-weight:800;color:#8fa3c4;margin-top:4px';
+  tabsEl.appendChild(lbl);
   const mk=(label,tp)=>{const b=document.createElement('button');
     b.textContent=label;b.style.cssText='padding:7px 14px;border-radius:999px;border:1px solid #33456b;background:'+(currentTopic===tp?'#ff7a3c':'#1d2942')+';color:#fff;font-weight:700;white-space:nowrap';
     b.onclick=()=>{switchTopic(tp,label);document.getElementById('tabs').style.display='none'};tabsEl.appendChild(b)};
@@ -129,7 +150,7 @@ document.getElementById('f').onsubmit=e=>{e.preventDefault();
   if((text.match(/https?:\/\//g)||[]).length>1){add('','Link kebanyakan, ditahan anti-spam',false,true);return}
   last=Date.now();lastText=text;sentCount++;
   add(name,text,true);saveHist(name,text,true);inp.value='';
-  client.publish(currentTopic,JSON.stringify({id:myId,name:name,text:text}));
+  client.publish(currentTopic,JSON.stringify({id:myId,name:name,text:text,avatar:localStorage.getItem('szchat-avatar')||'🦊'}));
   const key='szchat-hist-'+currentTopic;let h=[];try{h=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
   h.push({who:name,text,me:true,t:Date.now()});localStorage.setItem(key,JSON.stringify(h));
 };
