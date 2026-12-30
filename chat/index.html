@@ -2,20 +2,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SzandoR Chat — Tanpa Login</title>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<style>*{margin:0;box-sizing:border-box;font-family:system-ui}body{background:#0f1420;color:#eef2f8;height:100dvh;display:flex;flex-direction:column}
-header{padding:14px 16px;background:#171f30;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26324c}
+<style>*{margin:0;box-sizing:border-box;font-family:system-ui}html,body{width:100%;max-width:100vw;overflow-x:hidden}body{background:#0f1420;color:#eef2f8;height:100dvh;display:flex;flex-direction:column}
+header{padding:14px 16px;flex-wrap:wrap;gap:8px;background:#171f30;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26324c}
 header b{font-size:18px}header small{color:#8fa3c4;display:block}
 #status{font-size:12px;padding:5px 10px;border-radius:999px;background:#3a2b12;color:#ffc95e}
 #status.on{background:#12351f;color:#5ee38d}
-#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:82%;padding:10px 13px;border-radius:16px;background:#1d2942;line-height:1.45;word-break:break-word}
+#msgs{flex:1;overflow-y:auto;overflow-x:hidden;min-width:0;width:100%;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;min-width:0;overflow-wrap:anywhere;padding:10px 13px;border-radius:16px;background:#1d2942;line-height:1.45;word-break:break-word}
 .msg.me{align-self:flex-end;background:#ff7a3c;color:#fff}
 .msg .who{font-size:12px;font-weight:800;opacity:.85;margin-bottom:2px}
 .msg .time{font-size:10px;opacity:.65;text-align:right;margin-top:3px}
 .sys{align-self:center;font-size:12px;color:#8fa3c4;background:#171f30;padding:6px 12px;border-radius:999px}
 form{display:flex;gap:8px;padding:12px;background:#171f30;border-top:1px solid #26324c}
-input{flex:1;padding:13px 15px;border-radius:999px;border:1px solid #33456b;background:#0f1420;color:#fff;font-size:16px;outline:none}
-button{background:#ff7a3c;color:#fff;border:0;padding:0 20px;border-radius:999px;font-weight:800;font-size:16px}
+input{flex:1;min-width:0;padding:13px 15px;border-radius:999px;border:1px solid #33456b;background:#0f1420;color:#fff;font-size:16px;outline:none}
+button{flex:none;background:#ff7a3c;color:#fff;border:0;padding:0 20px;border-radius:999px;font-weight:800;font-size:16px}
 #namebar{padding:8px 16px;font-size:13px;color:#8fa3c4;background:#131b2c;display:flex;justify-content:space-between}
 #namebar button{background:none;color:#ffc95e;padding:0;font-size:13px}</style></head>
 <body>
