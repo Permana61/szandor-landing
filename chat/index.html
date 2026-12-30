@@ -22,7 +22,7 @@ button{background:#ff7a3c;color:#fff;border:0;padding:0 20px;border-radius:999px
 <header><div><b>💬 SzandoR Chat</b><small>tanpa login • langsung ngobrol</small></div><span id="status">menyambung…</span></header>
 <div id="tabs" style="padding:8px 16px;background:#101827;display:flex;gap:8px;overflow-x:auto"></div>
 <div id="namebar"><span>Nama lu: <b id="myname"></b> • Room: <b id="roomname"></b></span><button id="share">🔗 Salin link room</button></div>
-<div id="crypto" style="padding:10px 16px;background:#131b2c;border-bottom:1px solid #26324c;font-size:13px">
+<div id="crypto" style="display:none;padding:10px 16px;background:#131b2c;border-bottom:1px solid #26324c;font-size:13px">
  <div style="display:flex;gap:8px"><input id="addr" placeholder="Tempel address wallet (EVM / Solana) buat lihat saldo" style="flex:1;padding:10px 12px;border-radius:999px;border:1px solid #33456b;background:#0f1420;color:#fff">
  <button id="cek" style="padding:0 16px">Cek Saldo</button></div>
  <div id="saldo" style="margin-top:8px;color:#8fa3c4"></div>
@@ -96,6 +96,7 @@ function renderTabs(dms){
 }
 function switchTopic(tp,label){
   currentTopic=tp;currentLabel=label;
+  document.getElementById('crypto').style.display=(tp===topic?'none':'block'); // panel crypto khusus chat pribadi
   document.getElementById('roomname').textContent=label;
   client.subscribe(tp);
   msgs.innerHTML='';
