@@ -40,7 +40,12 @@ function add(who,text,me,sys){
     d.querySelector('.txt').textContent=text;}
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
 }
-add('','Selamat datang di room #'+room+' — tanpa login, langsung chat aja bree',false,true);
+// Pesan TIDAK dihapus: riwayat disimpan permanen di HP masing-masing
+const histKey='szchat-hist-'+room;
+let hist=[]; try{hist=JSON.parse(localStorage.getItem(histKey)||'[]')}catch(e){}
+function saveHist(who,text,me){hist.push({who,text,me,t:Date.now()});localStorage.setItem(histKey,JSON.stringify(hist))}
+hist.forEach(h=>add(h.who,h.text,h.me));
+add('','Selamat datang di room #'+room+' — tanpa login, pesan tidak dihapus',false,true);
 const topic='szandor/chat/v1/'+room;
 const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'sz-'+myId,clean:true,connectTimeout:8000});
 client.on('connect',()=>{status.textContent='● online';status.className='on';client.subscribe(topic);
@@ -50,14 +55,23 @@ client.on('message',(t,payload)=>{
   try{const m=JSON.parse(payload.toString());
     if(m.id===myId)return;
     if(m.sys)add('',m.text,false,true);
-    else add(m.name,m.text,false);
+    else{add(m.name,m.text,false);saveHist(m.name,m.text,false)}
   }catch(e){}
 });
-let last=0;
+let last=0,lastText='',sentCount=0,verified=localStorage.getItem('szchat-verified')==='1';
 document.getElementById('f').onsubmit=e=>{e.preventDefault();
   const inp=document.getElementById('inp'),text=inp.value.trim();if(!text)return;
-  if(Date.now()-last<700)return;last=Date.now();
-  add(name,text,true);inp.value='';
+  if(!verified){ // anti-bot: jawab hitungan sekali saja
+    const a=2+Math.floor(Math.random()*7),b=2+Math.floor(Math.random()*7);
+    const ans=prompt('Anti-bot bree: '+a+' + '+b+' = ?');
+    if(parseInt(ans)!==a+b){alert('Salah bree, coba kirim lagi');return}
+    verified=true;localStorage.setItem('szchat-verified','1');
+  }
+  if(Date.now()-last<1200){add('','Pelan-pelan bree, jangan spam 😅',false,true);return}
+  if(text===lastText){add('','Pesan sama jangan diulang-ulang bree',false,true);return}
+  if((text.match(/https?:\/\//g)||[]).length>1){add('','Link kebanyakan, ditahan anti-spam',false,true);return}
+  last=Date.now();lastText=text;sentCount++;
+  add(name,text,true);saveHist(name,text,true);inp.value='';
   client.publish(topic,JSON.stringify({id:myId,name:name,text:text}));
 };
 document.getElementById('share').onclick=async()=>{
