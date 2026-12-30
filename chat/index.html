@@ -19,9 +19,9 @@ button{flex:none;background:#ff7a3c;color:#fff;border:0;padding:0 20px;border-ra
 #namebar{padding:8px 16px;font-size:13px;color:#8fa3c4;background:#131b2c;display:flex;justify-content:space-between}
 #namebar button{background:none;color:#ffc95e;padding:0;font-size:13px}</style></head>
 <body>
-<header><div><b>💬 SzandoR Chat</b><small>tanpa login • langsung ngobrol</small></div><span id="status">menyambung…</span></header>
-<div id="tabs" style="padding:8px 16px;background:#101827;display:flex;gap:8px;overflow-x:auto"></div>
-<div id="namebar"><span>Nama lu: <b id="myname"></b> • Room: <b id="roomname"></b></span><button id="share">🔗 Salin link room</button></div>
+<header><button id="burger" style="background:#1d2942;padding:10px 14px;border-radius:12px;font-size:20px">☰</button><div style="flex:1"><b>💬 SzandoR Chat</b><small>tanpa login • langsung ngobrol</small></div><span id="status">menyambung…</span></header>
+<div id="tabs" style="display:none;padding:10px 16px;background:#101827;flex-direction:column;gap:8px"></div>
+<div id="namebar" style="display:none"><span>Nama lu: <b id="myname"></b> • Room: <b id="roomname"></b></span><button id="share">🔗 Salin link room</button></div>
 <div id="crypto" style="display:none;padding:10px 16px;background:#131b2c;border-bottom:1px solid #26324c;font-size:13px">
  <div style="display:flex;gap:8px"><input id="addr" placeholder="Tempel address wallet (EVM / Solana) buat lihat saldo" style="flex:1;padding:10px 12px;border-radius:999px;border:1px solid #33456b;background:#0f1420;color:#fff">
  <button id="cek" style="padding:0 16px">Cek Saldo</button></div>
@@ -90,7 +90,7 @@ function renderTabs(dms){
   tabsEl.innerHTML='';
   const mk=(label,tp)=>{const b=document.createElement('button');
     b.textContent=label;b.style.cssText='padding:7px 14px;border-radius:999px;border:1px solid #33456b;background:'+(currentTopic===tp?'#ff7a3c':'#1d2942')+';color:#fff;font-weight:700;white-space:nowrap';
-    b.onclick=()=>switchTopic(tp,label);tabsEl.appendChild(b)};
+    b.onclick=()=>{switchTopic(tp,label);document.getElementById('tabs').style.display='none'};tabsEl.appendChild(b)};
   mk('#'+room,topic);
   (JSON.parse(localStorage.getItem('szchat-dms')||'[]')).forEach(d=>mk('💬 '+d.name,d.topic));
 }
@@ -112,6 +112,9 @@ window.openDM=(sid,sname)=>{
   switchTopic(dmTopic,'💬 '+sname);
 };
 renderTabs();
+document.getElementById('burger').onclick=()=>{
+  const t=document.getElementById('tabs');
+  t.style.display=t.style.display==='none'?'flex':'none';};
 let last=0,lastText='',sentCount=0,verified=localStorage.getItem('szchat-verified')==='1';
 document.getElementById('f').onsubmit=e=>{e.preventDefault();
   const inp=document.getElementById('inp'),text=inp.value.trim();if(!text)return;
