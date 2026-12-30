@@ -62,7 +62,12 @@ function saveHist(who,text,me,sid){hist.push({who,text,me,sid:sid||null,t:Date.n
 hist.forEach(h=>add(h.who,h.text,h.me,false,h.sid));
 add('','Selamat datang di room #'+room+' — tanpa login, pesan tidak dihapus',false,true);
 const topic='szandor/chat/v1/'+room;
-const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'sz-'+myId,clean:true,connectTimeout:8000});
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+let brokerIdx=0;
+const client=mqtt.connect(BROKERS[0],{clientId:'sz-'+myId,clean:true,connectTimeout:6000,reconnectPeriod:3000});
+setInterval(()=>{if(!client.connected){brokerIdx=(brokerIdx+1)%BROKERS.length;
+  try{client.options.href=BROKERS[brokerIdx]}catch(e){}
+  try{client.reconnect()}catch(e){}}},9000);
 client.on('connect',()=>{status.textContent='● online';status.className='on';client.subscribe(topic);(JSON.parse(localStorage.getItem('szchat-dms')||'[]')).forEach(d=>client.subscribe(d.topic));
   client.publish(topic,JSON.stringify({sys:true,text:name+' gabung 👋'}));});
 client.on('reconnect',()=>{status.textContent='menyambung ulang…';status.className=''});
