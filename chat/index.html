@@ -38,7 +38,7 @@ document.getElementById('roomname').textContent='#'+room;
 const animals=['Kucing','Panda','Rubah','Burung','Ikan','Kuda','Beruang','Kelinci','Harimau','Koala'];
 let name=localStorage.getItem('szchat-name')||animals[Math.floor(Math.random()*animals.length)]+'-'+Math.floor(100+Math.random()*900);
 localStorage.setItem('szchat-name',name);
-const myId=Math.random().toString(36).slice(2,10);
+let myId=localStorage.getItem('szchat-id');if(!myId){myId=Math.random().toString(36).slice(2,12);localStorage.setItem('szchat-id',myId)}
 document.getElementById('myname').textContent=name;
 const msgs=document.getElementById('msgs'),status=document.getElementById('status');
 function add(who,text,me,sys,sid){
