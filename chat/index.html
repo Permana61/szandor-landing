@@ -29,7 +29,8 @@ button{background:#ff7a3c;color:#fff;border:0;padding:0 20px;border-radius:999px
  <button id="kirim" style="padding:0 16px">💸 Kirim Crypto</button></div>
 </div>
 <div id="msgs"></div>
-<form id="f"><input id="inp" placeholder="Tulis pesan…" maxlength="500" autocomplete="off"><button>Kirim</button></form>
+<div id="emojis" style="display:none;padding:10px 16px;background:#131b2c;font-size:26px;line-height:1.7"></div>
+<form id="f"><button type="button" id="emobtn" style="background:#1d2942;padding:0 14px">😊</button><button type="button" id="filebtn" style="background:#1d2942;padding:0 14px">📷</button><input type="file" id="file" accept="image/*,video/*" hidden><input id="inp" placeholder="Tulis pesan…" maxlength="500" autocomplete="off"><button>Kirim</button></form>
 <script>
 const room=(location.hash.slice(1)||'umum').replace(/[^a-zA-Z0-9-_]/g,'').slice(0,30)||'umum';
 document.getElementById('roomname').textContent='#'+room;
@@ -77,6 +78,7 @@ client.on('message',(t,payload)=>{
   try{const m=JSON.parse(payload.toString());
     if(m.id===myId)return;
     if(m.sys)add('',m.text,false,true);
+    else if(m.media){window._addMedia(m.name,m.media,m.kind,false)}
     else{window._lastSenderId=m.id;add(m.name,m.text,false);if(currentTopic===topic)saveHist(m.name,m.text,false)}
   }catch(e){}
 });
@@ -157,5 +159,43 @@ document.getElementById('kirim').onclick=()=>{
   if(!amt||amt<=0){alert('Isi jumlahnya dulu bree');return}
   // Link pembayaran EIP-681: membuka aplikasi wallet pengirim buat tanda tangan
   location.href='ethereum:'+a+'?value='+(amt*1e18).toFixed(0);
+};
+
+// Emot + kirim foto/video
+const EMO=['😀','😂','🥰','😍','😎','🤔','😴','😭','🔥','❤️','👍','👏','🙏','💪','🎉','🚀','💰','🪙','📈','🐸','🍜','☕','⚽','🎮','👀','🤝','😅','🥳','😱','🤣'];
+const emoBox=document.getElementById('emojis');
+EMO.forEach(e=>{const sp=document.createElement('span');sp.textContent=e;sp.style.cursor='pointer';
+  sp.onclick=()=>{document.getElementById('inp').value+=e;document.getElementById('inp').focus()};emoBox.appendChild(sp)});
+document.getElementById('emobtn').onclick=()=>{emoBox.style.display=emoBox.style.display==='none'?'block':'none'};
+function addMedia(who,src,kind,me){
+  const d=document.createElement('div');d.className='msg'+(me?' me':'');
+  d.innerHTML='<div class="who"></div>';
+  d.querySelector('.who').textContent=me?'Lu ('+who+')':who;
+  const el=document.createElement(kind==='video'?'video':'img');
+  el.src=src;el.style.cssText='max-width:100%;border-radius:12px;display:block';
+  if(kind==='video')el.controls=true;
+  d.appendChild(el);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+window._addMedia=addMedia;
+document.getElementById('filebtn').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(f.type.startsWith('video/')&&f.size>2*1024*1024){alert('Video maksimal 2MB bree, kompres dulu ya');return}
+  const send=dataUrl=>{
+    const kind=f.type.startsWith('video/')?'video':'image';
+    addMedia(name,dataUrl,kind,true);
+    client.publish(currentTopic,JSON.stringify({id:myId,name:name,media:dataUrl,kind:kind}));
+  };
+  if(f.type.startsWith('image/')){
+    const img=new Image();img.onload=()=>{
+      const c=document.createElement('canvas');const sc=Math.min(1,800/img.width);
+      c.width=img.width*sc;c.height=img.height*sc;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      send(c.toDataURL('image/jpeg',0.72));
+    };img.src=URL.createObjectURL(f);
+  }else{
+    const r=new FileReader();r.onload=()=>send(r.result);r.readAsDataURL(f);
+  }
+  e.target.value='';
 };
 </script></body></html>
