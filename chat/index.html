@@ -20,6 +20,13 @@ button{background:#ff7a3c;color:#fff;border:0;padding:0 20px;border-radius:999px
 <body>
 <header><div><b>💬 SzandoR Chat</b><small>tanpa login • langsung ngobrol</small></div><span id="status">menyambung…</span></header>
 <div id="namebar"><span>Nama lu: <b id="myname"></b> • Room: <b id="roomname"></b></span><button id="share">🔗 Salin link room</button></div>
+<div id="crypto" style="padding:10px 16px;background:#131b2c;border-bottom:1px solid #26324c;font-size:13px">
+ <div style="display:flex;gap:8px"><input id="addr" placeholder="Tempel address wallet (EVM / Solana) buat lihat saldo" style="flex:1;padding:10px 12px;border-radius:999px;border:1px solid #33456b;background:#0f1420;color:#fff">
+ <button id="cek" style="padding:0 16px">Cek Saldo</button></div>
+ <div id="saldo" style="margin-top:8px;color:#8fa3c4"></div>
+ <div style="display:flex;gap:8px;margin-top:8px"><input id="amt" placeholder="Jumlah (mis. 0.01)" inputmode="decimal" style="flex:1;padding:10px 12px;border-radius:999px;border:1px solid #33456b;background:#0f1420;color:#fff">
+ <button id="kirim" style="padding:0 16px">💸 Kirim Crypto</button></div>
+</div>
 <div id="msgs"></div>
 <form id="f"><input id="inp" placeholder="Tulis pesan…" maxlength="500" autocomplete="off"><button>Kirim</button></form>
 <script>
@@ -78,5 +85,33 @@ document.getElementById('share').onclick=async()=>{
   const link=location.origin+location.pathname+'#'+room;
   try{await navigator.clipboard.writeText(link);alert('Link room disalin: '+link)}
   catch(e){prompt('Salin link room:',link)}
+};
+
+// Saldo cukup tempel address (tanpa connect wallet) + kirim via link wallet
+const RPCS=[['Ethereum','ETH','https://ethereum-rpc.publicnode.com'],['BSC','BNB','https://bsc-rpc.publicnode.com'],['Polygon','POL','https://polygon-bor-rpc.publicnode.com'],['Base','ETH','https://base-rpc.publicnode.com'],['Arbitrum','ETH','https://arbitrum-one-rpc.publicnode.com']];
+async function rpc(url,method,params){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const j=await r.json();return j.result}
+document.getElementById('cek').onclick=async()=>{
+  const a=document.getElementById('addr').value.trim(),out=document.getElementById('saldo');
+  if(!a){out.textContent='Tempel address dulu bree';return}
+  out.textContent='Ngecek saldo…';
+  try{
+    if(/^0x[0-9a-fA-F]{40}$/.test(a)){
+      const rows=await Promise.all(RPCS.map(async([n,sym,url])=>{
+        try{const bal=await rpc(url,'eth_getBalance',[a,'latest']);
+          return n+': '+(Number(BigInt(bal))/1e18).toFixed(6)+' '+sym}catch(e){return n+': -'}
+      }));
+      out.innerHTML=rows.join('<br>');
+    }else if(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a)){
+      const bal=await rpc('https://api.mainnet-beta.solana.com','getBalance',[a]);
+      out.textContent='Solana: '+(bal.value/1e9).toFixed(6)+' SOL';
+    }else out.textContent='Address nggak dikenali bree (EVM 0x… atau Solana)';
+  }catch(e){out.textContent='Gagal ngecek, coba lagi bree'}
+};
+document.getElementById('kirim').onclick=()=>{
+  const a=document.getElementById('addr').value.trim(),amt=parseFloat(document.getElementById('amt').value);
+  if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert('Buat kirim, tempel address EVM tujuan dulu bree');return}
+  if(!amt||amt<=0){alert('Isi jumlahnya dulu bree');return}
+  // Link pembayaran EIP-681: membuka aplikasi wallet pengirim buat tanda tangan
+  location.href='ethereum:'+a+'?value='+(amt*1e18).toFixed(0);
 };
 </script></body></html>
