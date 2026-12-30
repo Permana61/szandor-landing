@@ -557,5 +557,13 @@ document.querySelectorAll('.exp-row').forEach(function(row){
   });
 })();
 </script>
+<div id="sz-announce" style="display:none;position:fixed;top:0;left:0;right:0;z-index:300;background:#141210;color:#F4EEE3;text-align:center;padding:10px 16px;font-size:14px"></div>
+<script id="szandor-config">
+fetch('/config.json?v='+Date.now()).then(r=>r.json()).then(c=>{
+ if(c.announcement){var a=document.getElementById('sz-announce');a.textContent=c.announcement;a.style.display='block';document.body.style.paddingTop='42px'}
+ var h=document.querySelector('.hero-role');if(h&&c.heroRoleId){h.dataset.id=c.heroRoleId;if(c.heroRoleEn)h.dataset.en=c.heroRoleEn;h.textContent=c.heroRoleId}
+ document.querySelectorAll('a[href*="t.me/airdrop_siast"]').forEach(a=>{if(c.telegram)a.href=c.telegram});
+}).catch(()=>{});
+</script>
 </body>
 </html>

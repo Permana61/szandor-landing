@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin — SzandoR</title>
+<style>body{font-family:system-ui;background:#141210;color:#F4EEE3;margin:0;padding:24px}main{max-width:640px;margin:auto}h1{font-size:28px}label{display:block;margin:18px 0 6px;font-weight:600}input,textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #555;background:#211d18;color:#fff;font-size:16px}button{margin-top:22px;width:100%;padding:14px;border:0;border-radius:999px;background:#C65A3A;color:#fff;font-size:17px;font-weight:700}.note{color:#cbb;font-size:14px;line-height:1.5}#msg{margin-top:16px;white-space:pre-wrap}</style></head>
+<body><main><h1>🔐 Admin SzandoR</h1><p class="note">Khusus lu bree. Login pakai GitHub token lu sendiri (fine-grained, repo szandor-landing, Contents: Read and write). Token cuma kesimpen di HP/browser lu, nggak dikirim ke mana-mana selain GitHub.</p>
+<label>GitHub Token</label><input id="tok" type="password" placeholder="github_pat_...">
+<label>Pengumuman di atas web (kosongin = sembunyi)</label><textarea id="announcement" rows="2"></textarea>
+<label>Deskripsi utama (Indonesia)</label><textarea id="heroRoleId" rows="3"></textarea>
+<label>Deskripsi utama (English)</label><textarea id="heroRoleEn" rows="3"></textarea>
+<label>Link Telegram</label><input id="telegram">
+<label>Link X</label><input id="x">
+<button id="save">💾 Simpan & Publish</button><div id="msg"></div>
+<p class="note">Setelah simpan, tunggu ±1 menit lalu refresh web. Mau ganti yang lain (blog, warna, halaman baru)? Bilang Dera aja, gw yang editin.</p></main>
+<script>
+const $=id=>document.getElementById(id),REPO='Permana61/szandor-landing';
+$('tok').value=localStorage.getItem('sz_tok')||'';
+fetch('/config.json?v='+Date.now()).then(r=>r.json()).then(c=>{for(const k of['announcement','heroRoleId','heroRoleEn','telegram','x'])$(k).value=c[k]||''});
+$('save').onclick=async()=>{const t=$('tok').value.trim();if(!t){$('msg').textContent='Isi token dulu bree.';return}
+localStorage.setItem('sz_tok',t);$('msg').textContent='Menyimpan…';
+const cfg={};for(const k of['announcement','heroRoleId','heroRoleEn','telegram','x'])cfg[k]=$(k).value.trim();
+try{const h={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
+const cur=await(await fetch(`https://api.github.com/repos/${REPO}/contents/config.json`,{headers:h})).json();
+const body={message:'Admin update config',content:btoa(unescape(encodeURIComponent(JSON.stringify(cfg,null,2))))};if(cur.sha)body.sha=cur.sha;
+const r=await fetch(`https://api.github.com/repos/${REPO}/contents/config.json`,{method:'PUT',headers:h,body:JSON.stringify(body)});
+$('msg').textContent=r.ok?'✅ Kesimpen! Tunggu ±1 menit, refresh szandor.loc.cc':'❌ Gagal: '+(await r.text()).slice(0,200);
+}catch(e){$('msg').textContent='❌ '+e}};
+</script></body></html>
