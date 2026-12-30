@@ -63,32 +63,41 @@ hist.forEach(h=>add(h.who,h.text,h.me,false,h.sid));
 add('','Selamat datang di room #'+room+' — tanpa login, pesan tidak dihapus',false,true);
 const topic='szandor/chat/v1/'+room;
 const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
-let brokerIdx=0;
-const client=mqtt.connect(BROKERS[0],{clientId:'sz-'+myId+'-'+Math.random().toString(36).slice(2,8),clean:true,connectTimeout:6000,reconnectPeriod:3000});
-setInterval(()=>{if(!client.connected){brokerIdx=(brokerIdx+1)%BROKERS.length;
-  try{client.options.href=BROKERS[brokerIdx]}catch(e){}
-  try{client.reconnect()}catch(e){}}},9000);
-client.on('connect',()=>{status.textContent='● online';status.className='on';client.subscribe(topic);(JSON.parse(localStorage.getItem('szchat-dms')||'[]')).forEach(d=>client.subscribe(d.topic));
-  client.publish(topic,JSON.stringify({sys:true,text:name+' gabung 👋'}));});
-client.on('reconnect',()=>{status.textContent='menyambung ulang…';status.className=''});
-client.on('message',(t,payload)=>{
+// Sambung ke SEMUA server sekaligus: dulu tiap HP bisa nyangkut di server beda,
+// jadi room umum & chat pribadi nggak pernah ketemu. Kirim ke semua, terima
+// dari mana pun, duplikat dibuang pakai uid.
+const subs=new Set([topic,...(JSON.parse(localStorage.getItem('szchat-dms')||'[]')).map(d=>d.topic)]);
+const seenUid=new Set(); let joined=false;
+const clients=BROKERS.map(u=>mqtt.connect(u,{clientId:'sz-'+myId+'-'+Math.random().toString(36).slice(2,8),clean:true,connectTimeout:6000,reconnectPeriod:4000}));
+const client={publish:(t,p)=>clients.forEach(c=>{if(c.connected)c.publish(t,p)}),
+  subscribe:tp=>{subs.add(tp);clients.forEach(c=>{if(c.connected)c.subscribe(tp)})}};
+function updStatus(){const on=clients.some(c=>c.connected);
+  status.textContent=on?'● online':'menyambung…';status.className=on?'on':''}
+clients.forEach(c=>{
+  c.on('connect',()=>{subs.forEach(t=>c.subscribe(t));updStatus();
+    if(!joined){joined=true;client.publish(topic,JSON.stringify({sys:true,uid:myId+'-'+Date.now(),text:name+' gabung 👋'}))}});
+  c.on('close',updStatus);c.on('offline',updStatus);c.on('error',updStatus);
+});
+function onMsg(t,payload){
   if(t!==currentTopic && t.startsWith('szandor/dm/')){
-    try{const m=JSON.parse(payload.toString());if(m.id!==myId){
+    try{const m=JSON.parse(payload.toString());if(m.uid){if(seenUid.has(m.uid))return;seenUid.add(m.uid)}if(m.id!==myId){
       let dms=JSON.parse(localStorage.getItem('szchat-dms')||'[]');
       if(!dms.find(d=>d.topic===t)){dms.push({topic:t,name:m.name});localStorage.setItem('szchat-dms',JSON.stringify(dms))}
       const key='szchat-hist-'+t;let h=[];try{h=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
       h.push({who:m.name,text:m.text,me:false,t:Date.now()});localStorage.setItem(key,JSON.stringify(h));
-      add('','💬 Pesan pribadi baru dari '+m.name+' — tap tab di atas',false,true);renderTabs();
+      add('','💬 Pesan pribadi baru dari '+m.name+' — buka menu ☰',false,true);renderTabs();
     }}catch(e){}
     return;
   }
   try{const m=JSON.parse(payload.toString());
+    if(m.uid){if(seenUid.has(m.uid))return;seenUid.add(m.uid)}
     if(m.id===myId)return;
     if(m.sys)add('',m.text,false,true);
     else if(m.media){window._addMedia(m.name,m.media,m.kind,false)}
     else{add((m.avatar||'')+' '+m.name,m.text,false,false,m.id);if(currentTopic===topic)saveHist(m.name,m.text,false,m.id)}
   }catch(e){}
-});
+}
+clients.forEach(c=>c.on('message',onMsg));
 let currentTopic=topic, currentLabel='#'+room;
 const tabsEl=document.getElementById('tabs');
 function renderTabs(dms){
@@ -155,7 +164,7 @@ document.getElementById('f').onsubmit=e=>{e.preventDefault();
   if((text.match(/https?:\/\//g)||[]).length>1){add('','Link kebanyakan, ditahan anti-spam',false,true);return}
   last=Date.now();lastText=text;sentCount++;
   add(name,text,true);saveHist(name,text,true);inp.value='';
-  client.publish(currentTopic,JSON.stringify({id:myId,name:name,text:text,avatar:localStorage.getItem('szchat-avatar')||'🦊'}));
+  client.publish(currentTopic,JSON.stringify({id:myId,uid:myId+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),name:name,text:text,avatar:localStorage.getItem('szchat-avatar')||'🦊'}));
   const key='szchat-hist-'+currentTopic;let h=[];try{h=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
   h.push({who:name,text,me:true,t:Date.now()});localStorage.setItem(key,JSON.stringify(h));
 };
@@ -216,7 +225,7 @@ document.getElementById('file').onchange=e=>{
   const send=dataUrl=>{
     const kind=f.type.startsWith('video/')?'video':'image';
     addMedia(name,dataUrl,kind,true);
-    client.publish(currentTopic,JSON.stringify({id:myId,name:name,media:dataUrl,kind:kind}));
+    client.publish(currentTopic,JSON.stringify({id:myId,uid:myId+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),name:name,media:dataUrl,kind:kind}));
   };
   if(f.type.startsWith('image/')){
     const img=new Image();img.onload=()=>{
